@@ -3,9 +3,8 @@ import Badge from './Badge'
 
 /**
  * Cabecera oscura. Se usa en tres sitios:
- *  - variant="screen":  dentro del monitor 3D (Html transform, tamaño fijo en px)
- *  - variant="full":    a pantalla completa al terminar el zoom
- *  - variant="stacked": cabecera 2D en móvil / sin WebGL
+ *  - variant="full":    a pantalla completa, debajo de la secuencia del hero (pantallas anchas)
+ *  - variant="stacked": apilada, justo después de la secuencia (móvil / vertical)
  */
 export default function HeroContent({ variant = 'full', interactive = true, badgeActive = true }) {
   const [first, ...rest] = profile.shortName.split(' ')
@@ -15,8 +14,6 @@ export default function HeroContent({ variant = 'full', interactive = true, badg
     <div className={`hero ${stacked ? 'hero--stacked' : 'h-full w-full'}`} aria-hidden={!interactive}>
       <div className="hero__grid" />
       <div className="hero__navline" />
-      {/* Reflejo del cristal: solo dentro del monitor 3D */}
-      {variant === 'screen' && <div className="hero__glass" />}
 
       <div className="hero__frame">
         {/* Acreditación colgada de una cinta (va detrás del menú) */}

@@ -1,10 +1,11 @@
-import { lazy, Suspense, useRef } from 'react'
+import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { useExperienceMode } from './hooks/useExperienceMode'
+import { useHeroLayered } from './hooks/useHeroLayered'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import HeroContent from './components/hero/HeroContent'
+import HeroSequence from './components/hero/HeroSequence'
 import { heroExitTween } from './components/hero/heroExit'
 import StickyNav from './components/layout/StickyNav'
 import About from './components/cv/About'
@@ -15,9 +16,6 @@ import Skills from './components/cv/Skills'
 import Footer from './components/cv/Footer'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
-
-// El bundle 3D (three + fiber + drei) solo se descarga en escritorio
-const Intro3D = lazy(() => import('./components/intro/Intro3D'))
 
 function Hero2D() {
   const ref = useRef()
@@ -30,7 +28,7 @@ function Hero2D() {
 }
 
 export default function App() {
-  const mode = useExperienceMode()
+  const layered = useHeroLayered()
   const main = useRef()
   useSmoothScroll()
 
@@ -86,18 +84,14 @@ export default function App() {
         window.removeEventListener('load', refresh)
       }
     },
-    { scope: main, dependencies: [mode] },
+    { scope: main, dependencies: [layered] },
   )
 
   return (
     <div ref={main} id="top">
-      {mode === '3d' ? (
-        <Suspense fallback={<Hero2D />}>
-          <Intro3D />
-        </Suspense>
-      ) : (
-        <Hero2D />
-      )}
+      {/* Secuencia fotorrealista controlada por el scroll; en móvil la cabecera va después */}
+      <HeroSequence layered={layered} />
+      {!layered && <Hero2D />}
 
       <StickyNav />
 
