@@ -28,13 +28,13 @@ export default function StickyNav({ triggerId = 'cv' }) {
   })
 
   return (
-    <header ref={bar} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/95 backdrop-blur-md">
+    <header ref={bar} className="fixed inset-x-0 top-0 z-50 border-b border-line bg-night/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
         <a href="#top" className="font-display text-lg font-bold tracking-tight text-white">
           {profile.initials}
-          <span className="text-cyan">.</span>
+          <span className="text-accent">.</span>
         </a>
-        <nav className="hidden gap-8 font-mono text-[13px] text-slate-400 md:flex">
+        <nav className="hidden gap-8 font-mono text-[13px] text-muted md:flex">
           {nav.map((n) => (
             <a key={n.id} href={`#${n.id}`} className="transition-colors hover:text-white">
               {n.label}
@@ -44,7 +44,7 @@ export default function StickyNav({ triggerId = 'cv' }) {
         <a
           href={profile.cvPdf}
           download
-          className="rounded-full border border-cyan/40 px-4 py-1.5 font-mono text-xs text-cyan transition-colors hover:bg-cyan hover:text-ink"
+          className="rounded-full border border-accent/40 px-4 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-ink"
         >
           CV.pdf
         </a>

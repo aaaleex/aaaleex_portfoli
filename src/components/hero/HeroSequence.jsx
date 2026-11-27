@@ -10,8 +10,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const FRAME_COUNT = 151
 const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero/frame_${String(i + 1).padStart(4, '0')}.webp`
 
-// Último tramo del scroll (85 % → 100 %): el canvas se amplía y se funde para dar paso al contenido real
-const FADE_START = 0.85
+// Último tramo del scroll (75 % → 100 %): el canvas hace un zoom suave y se funde mientras
+// aparece desde detrás el primer bloque del contenido (nombre, titular y presentación)
+const FADE_START = 0.75
 
 /**
  * Hero cinematográfico "estilo Apple": 151 fotogramas dibujados en un <canvas> fijado (pin)
@@ -26,6 +27,8 @@ export default function HeroSequence({ layered }) {
   const section = useRef()
   const canvas = useRef()
   const exitLayer = useRef()
+  const enterLayer = useRef()
+  const hint = useRef()
   const images = useRef([])
   const state = useRef({ frame: 0, drawn: -1 })
   const [loaded, setLoaded] = useState(0)
@@ -122,12 +125,26 @@ export default function HeroSequence({ layered }) {
         duration: 1,
         onUpdate: () => draw(Math.round(state.current.frame)),
       })
+      // El indicador de scroll desaparece nada más empezar a bajar
+      tl.to(hint.current, { autoAlpha: 0, y: 12, duration: 0.03, ease: 'power1.out' }, 0)
+
+      // Zoom suave del canvas + fundido progresivo (sin corte seco)
       tl.fromTo(
         canvas.current,
         { scale: 1, autoAlpha: 1 },
-        { scale: 1.15, autoAlpha: 0, duration: 1 - FADE_START, ease: 'power1.in' },
+        { scale: 1.15, autoAlpha: 0, duration: 1 - FADE_START, ease: 'sine.inOut' },
         FADE_START,
       )
+
+      // A la vez, el contenido real entra desde detrás: opacity 0 → 1 y 24 px → 0
+      if (layered) {
+        tl.fromTo(
+          enterLayer.current,
+          { autoAlpha: 0, y: 24 },
+          { autoAlpha: 1, y: 0, duration: 1 - FADE_START - 0.04, ease: 'power2.out' },
+          FADE_START + 0.04,
+        )
+      }
 
       if (layered) heroExitTween(exitLayer.current)
 
@@ -144,7 +161,9 @@ export default function HeroSequence({ layered }) {
     <section ref={section} className="relative h-[100svh] w-full overflow-hidden bg-night">
       {layered && (
         <div ref={exitLayer} className="absolute inset-0 origin-top">
-          <HeroContent variant="full" interactive={revealed} badgeActive={revealed} />
+          <div ref={enterLayer} className="h-full w-full">
+            <HeroContent variant="full" interactive={revealed} badgeActive={revealed} />
+          </div>
         </div>
       )}
 
@@ -155,17 +174,26 @@ export default function HeroSequence({ layered }) {
         role="img"
       />
 
+      {/* Invitación a hacer scroll sobre el primer fotograma */}
+      <div
+        ref={hint}
+        className="pointer-events-none absolute inset-x-0 bottom-16 z-20 flex flex-col items-center gap-3 text-white/80"
+      >
+        <span className="scroll-hint__mouse" aria-hidden="true" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.3em]">Scroll para entrar</span>
+      </div>
+
       {/* Indicador de carga discreto mientras llegan los fotogramas */}
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 transition-opacity duration-700 ${
+        className={`pointer-events-none absolute inset-x-0 bottom-6 z-20 flex flex-col items-center gap-2 transition-opacity duration-700 ${
           loaded >= FRAME_COUNT ? 'opacity-0' : 'opacity-100'
         }`}
         aria-hidden={loaded >= FRAME_COUNT}
       >
-        <div className="h-[2px] w-40 overflow-hidden rounded-full bg-white/15">
-          <div className="h-full bg-cyan transition-[width] duration-300" style={{ width: `${progress}%` }} />
+        <div className="h-px w-32 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full bg-accent transition-[width] duration-300" style={{ width: `${progress}%` }} />
         </div>
-        <span className="font-mono text-[11px] tracking-widest text-slate-400">CARGANDO {progress}%</span>
+        <span className="font-mono text-[11px] tracking-widest text-muted">CARGANDO {progress}%</span>
       </div>
     </section>
   )

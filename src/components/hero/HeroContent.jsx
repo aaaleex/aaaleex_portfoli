@@ -22,7 +22,7 @@ export default function HeroContent({ variant = 'full', interactive = true, badg
         <nav className="hero__nav">
           <span className="hero__logo">
             {profile.initials}
-            <span className="text-cyan">.</span>
+            <span className="text-accent">.</span>
           </span>
           <div className="hero__links">
             {nav.map((item) => (
@@ -50,7 +50,7 @@ export default function HeroContent({ variant = 'full', interactive = true, badg
 
         <div className="hero__scroll">
           <span className="hero__mouse" />
-          Scroll para entrar
+          Sigue bajando
         </div>
       </div>
     </div>

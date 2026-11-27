@@ -1,8 +1,8 @@
 export function SectionLabel({ index, children }) {
   return (
-    <div className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-cyan-deep" data-reveal>
+    <div className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-accent" data-reveal>
       <span>{index}</span>
-      <span className="h-px w-8 bg-cyan-deep/40" />
+      <span className="h-px w-8 bg-accent/40" />
       <span>{children}</span>
     </div>
   )
@@ -10,7 +10,7 @@ export function SectionLabel({ index, children }) {
 
 export function Badge({ children }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-line bg-white px-3 py-1.5 text-sm font-medium text-text shadow-[0_1px_0_rgba(17,24,39,0.04)] transition-colors hover:border-cyan-deep/40 hover:text-cyan-deep">
+    <span className="inline-flex items-center rounded-full border border-line bg-card px-3 py-1.5 text-sm font-medium text-text transition-colors hover:border-accent/40 hover:text-accent">
       {children}
     </span>
   )

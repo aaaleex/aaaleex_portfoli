@@ -187,7 +187,7 @@ export default function Badge({ interactive = true, active = true }) {
               <div className="badge-top">
                 <svg className="badge-waves" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true">
                   {WAVES.map((d, i) => (
-                    <path key={i} d={d} fill="none" stroke={i % 4 === 0 ? '#22d3ee' : '#94a3b8'} strokeOpacity={0.18 + (i % 4) * 0.06} strokeWidth="0.5" />
+                    <path key={i} d={d} fill="none" stroke={i % 4 === 0 ? '#f59e0b' : '#94a3b8'} strokeOpacity={0.18 + (i % 4) * 0.06} strokeWidth="0.5" />
                   ))}
                 </svg>
                 <div className="badge-row">
