@@ -1,6 +1,25 @@
 import { codeLanguages, tools } from '../../data/profile'
 import { SectionLabel } from './ui'
 
+/** Tira infinita de herramientas: dos copias seguidas que se desplazan en bucle (solo CSS). */
+function ToolStrip() {
+  const row = [...tools, ...tools]
+  return (
+    <div className="strip" data-reveal>
+      <div className="strip__band">
+        <div className="strip__track">
+          {row.map((t, i) => (
+            <span key={`${t.name}-${i}`} className="strip__item" aria-hidden={i >= tools.length}>
+              {t.logo ? <img src={t.logo} alt="" draggable="false" /> : <span className="strip__dot" />}
+              {t.name}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function Tile({ lang, big }) {
   return (
     <div className={`tile ${big ? 'tile--big' : ''}`} style={{ '--c': lang.color }} data-reveal>
@@ -47,13 +66,7 @@ export default function Skills() {
       <p className="skill-group" data-reveal>
         Herramientas y tecnologías
       </p>
-      <ul className="flex flex-wrap gap-2" data-reveal>
-        {tools.map((t) => (
-          <li key={t} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-text">
-            {t}
-          </li>
-        ))}
-      </ul>
+      <ToolStrip />
     </section>
   )
 }

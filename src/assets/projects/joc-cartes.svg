@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><radialGradient id="felt" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#052e16"/></radialGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#86efac"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fecaca"/><stop offset="1" stop-color="#fca5a5"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#93c5fd"/></linearGradient><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff" opacity=".06"/></pattern></defs>
+<rect width="800" height="500" fill="url(#felt)"/><rect width="800" height="500" fill="url(#dots)"/>
+<g transform="translate(245 275) rotate(-15)">
+  <rect x="-110" y="-160" width="220" height="320" rx="16" fill="#000" opacity=".35" transform="translate(8 12)"/>
+  <rect x="-110" y="-160" width="220" height="320" rx="16" fill="#fde68a"/>
+  <rect x="-100" y="-150" width="200" height="300" rx="10" fill="url(#g)"/>
+  <text x="-88" y="-122" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" fill="#111827">Bulbasaur</text>
+  <text x="88" y="-122" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#b91c1c">PV 90</text>
+  <rect x="-88" y="-108" width="176" height="120" rx="6" fill="#dcfce7" stroke="#fef3c7" stroke-width="4"/>
+  <g transform="translate(0 -48)"><path d="M0 -38 C 34 -30 40 10 0 38 C -40 10 -34 -30 0 -38 Z" fill="#22c55e"/><path d="M0 -30 L0 32" stroke="#14532d" stroke-width="3"/><path d="M0 -8 L14 -18 M0 8 L-14 -2 M0 20 L12 12" stroke="#14532d" stroke-width="2"/></g>
+  <text x="0" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#374151">TIPO PLANTA</text>
+  <line x1="-80" y1="50" x2="80" y2="50" stroke="#00000030"/>
+  <text x="-80" y="76" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#111827">Latigazo</text>
+  <text x="80" y="76" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="16" fill="#111827">30</text>
+  <text x="-80" y="100" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#374151">atacar(Entitat objectiu)</text>
+  <text x="-80" y="134" font-family="Courier New,monospace" font-size="10" fill="#4b5563">extends Entitat</text>
+</g>
+<g transform="translate(555 275) rotate(15)">
+  <rect x="-110" y="-160" width="220" height="320" rx="16" fill="#000" opacity=".35" transform="translate(8 12)"/>
+  <rect x="-110" y="-160" width="220" height="320" rx="16" fill="#fde68a"/>
+  <rect x="-100" y="-150" width="200" height="300" rx="10" fill="url(#b)"/>
+  <text x="-88" y="-122" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" fill="#111827">Squirtle</text>
+  <text x="88" y="-122" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#b91c1c">PV 80</text>
+  <rect x="-88" y="-108" width="176" height="120" rx="6" fill="#dbeafe" stroke="#fef3c7" stroke-width="4"/>
+  <g transform="translate(0 -48)"><path d="M0 -40 C 20 -12 30 6 30 16 C 30 32 16 40 0 40 C -16 40 -30 32 -30 16 C -30 6 -20 -12 0 -40 Z" fill="#3b82f6"/><path d="M-14 14 C -14 24 -6 30 4 30" stroke="#dbeafe" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <text x="0" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#374151">TIPO AGUA</text>
+  <line x1="-80" y1="50" x2="80" y2="50" stroke="#00000030"/>
+  <text x="-80" y="76" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#111827">Pistola agua</text>
+  <text x="80" y="76" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="16" fill="#111827">30</text>
+  <text x="-80" y="100" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#374151">atacar(Entitat objectiu)</text>
+  <text x="-80" y="134" font-family="Courier New,monospace" font-size="10" fill="#4b5563">extends Entitat</text>
+</g>
+<g transform="translate(400 250) rotate(0)">
+  <rect x="-110" y="-160" width="220" height="320" rx="16" fill="#000" opacity=".35" transform="translate(8 12)"/>
+  <rect x="-110" y="-160" width="220" height="320" rx="16" fill="#fde68a"/>
+  <rect x="-100" y="-150" width="200" height="300" rx="10" fill="url(#r)"/>
+  <text x="-88" y="-122" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" fill="#111827">Charmander</text>
+  <text x="88" y="-122" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#b91c1c">PV 85</text>
+  <rect x="-88" y="-108" width="176" height="120" rx="6" fill="#fee2e2" stroke="#fef3c7" stroke-width="4"/>
+  <g transform="translate(0 -48)"><path d="M0 -40 C 18 -14 30 -6 24 14 C 20 30 8 38 0 38 C -8 38 -22 30 -24 14 C -28 -4 -10 -10 -8 -24 C 0 -16 2 -26 0 -40 Z" fill="#f97316"/><path d="M0 -6 C 8 6 12 12 9 22 C 6 30 -6 30 -9 22 C -12 12 -4 6 0 -6 Z" fill="#fde047"/></g>
+  <text x="0" y="34" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#374151">TIPO FUEGO</text>
+  <line x1="-80" y1="50" x2="80" y2="50" stroke="#00000030"/>
+  <text x="-80" y="76" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#111827">Ascuas</text>
+  <text x="80" y="76" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="16" fill="#111827">30</text>
+  <text x="-80" y="100" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#374151">atacar(Entitat objectiu)</text>
+  <text x="-80" y="134" font-family="Courier New,monospace" font-size="10" fill="#4b5563">extends Entitat</text>
+</g>
+<g transform="translate(24 24)"><rect width="168" height="40" rx="20" fill="#000" opacity=".35"/><text x="84" y="26" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="15" fill="#fde68a">Java · POO</text></g>
+</svg>

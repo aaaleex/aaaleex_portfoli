@@ -1,5 +1,7 @@
 import quotidiaImg from '../assets/projects/quotidia.webp'
 import riftImg from '../assets/projects/rift-shooter.webp'
+import pythonGameImg from '../assets/projects/python-game.svg'
+import cartesImg from '../assets/projects/joc-cartes.svg'
 // Logos: Devicon (MIT) · SQL: icono propio
 import javaLogo from '../assets/logos/java.svg'
 import pythonLogo from '../assets/logos/python.svg'
@@ -51,9 +53,26 @@ export const codeLanguages = [
 ]
 
 // Herramientas y tecnologías con las que he trabajado
+// Logos de Devicon; los que no tienen logo se muestran solo con el nombre
+const toolLogos = import.meta.glob('../assets/tools/*.svg', { eager: true, import: 'default' })
+const tl = (n) => toolLogos[`../assets/tools/${n}.svg`]
 export const tools = [
-  'Spring Boot', 'Git', 'GitHub', 'MongoDB', 'Odoo', 'JavaScript', 'HTML5', 'CSS3', 'Three.js',
-  'JUnit', 'Mockito', 'Supabase', 'Vercel', 'PWA', 'Trello', 'VS Code',
+  { name: 'Spring Boot', logo: tl('spring') },
+  { name: 'Git', logo: tl('git') },
+  { name: 'GitHub', logo: tl('github') },
+  { name: 'MongoDB', logo: tl('mongodb') },
+  { name: 'Odoo' },
+  { name: 'JavaScript', logo: tl('javascript') },
+  { name: 'HTML5', logo: tl('html5') },
+  { name: 'CSS3', logo: tl('css3') },
+  { name: 'Three.js', logo: tl('threejs') },
+  { name: 'JUnit', logo: tl('junit') },
+  { name: 'Mockito' },
+  { name: 'Supabase', logo: tl('supabase') },
+  { name: 'Vercel', logo: tl('vercel') },
+  { name: 'PWA' },
+  { name: 'Trello', logo: tl('trello') },
+  { name: 'VS Code', logo: tl('vscode') },
 ]
 
 // Idiomas
@@ -102,8 +121,7 @@ export const projects = [
     tagline: 'Videojuego con Pygame',
     text: 'Videojuego interactivo hecho con Python y Pygame, centrado en el control de eventos y las mecánicas de juego. Proyecto de clase del curso 2025–26.',
     stack: ['Python', 'Pygame'],
-    image: null,
-    code: 'while running:\n  for event in pygame.event.get():\n    if event.type == pygame.QUIT:\n      running = False\n\n  player.update(keys)\n  screen.fill(BG)\n  pygame.display.flip()',
+    image: pythonGameImg,
     demo: null,
     github: 'https://github.com/La-Salle-Gracia-FP/25-26-python-game-alexangulovaldes-del',
   },
@@ -112,8 +130,7 @@ export const projects = [
     tagline: 'POO en Java',
     text: 'Juego de combate por consola con herencia y polimorfismo: una clase abstracta Entitat y sus especializaciones Bulbasaur, Charmander y Squirtle, que suben de nivel.',
     stack: ['Java', 'POO', 'Clases abstractas'],
-    image: null,
-    code: 'public class Charmander extends Entitat {\n  private int dany = 30;\n\n  @Override\n  public void atacar(Entitat objectiu) {\n    objectiu.rebreDany(dany);\n    if (objectiu.getPuntsVida() == 0)\n      pujarNivell();\n  }\n}',
+    image: cartesImg,
     demo: null,
     github: 'https://github.com/aaaleex/Joc-Cartes-Pokemon',
   },
