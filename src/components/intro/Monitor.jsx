@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
 import { Html, RoundedBox } from '@react-three/drei'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import HeroContent from '../hero/HeroContent'
@@ -21,6 +22,23 @@ export default function Monitor({ portal, badgeActive }) {
   const outerW = SCREEN.width + BEZEL * 2
   const outerH = SCREEN.height + BEZEL + CHIN
   const light = useRef()
+  const raster = useRef()
+  const bucket = useRef(null)
+
+  // Rendimiento del HTML en 3D: con will-change el navegador NO vuelve a pintar el texto en
+  // cada fotograma del zoom (solo mueve una imagen ya pintada en la GPU). Para que no se
+  // vea borroso al acercarse, se vuelve a pintar a la resolución nueva cada vez que la
+  // cámara se acerca un 25 % más (unas 6 veces en todo el zoom en lugar de ~200).
+  useFrame(({ camera }) => {
+    const el = raster.current
+    if (!el) return
+    const d = camera.position.distanceTo({ x, y, z })
+    const b = Math.round(Math.log(d) / Math.log(1.25))
+    if (b === bucket.current) return
+    bucket.current = b
+    el.style.willChange = 'auto'
+    requestAnimationFrame(() => requestAnimationFrame(() => (el.style.willChange = 'transform')))
+  })
 
   // La pantalla ilumina de verdad el teclado y el escritorio
   useLayoutEffect(() => light.current.lookAt(x, DESK_Y, 0.4), [x])
@@ -77,7 +95,7 @@ export default function Monitor({ portal, badgeActive }) {
         zIndexRange={[1, 0]}
         style={{ width: SCREEN_PX.width, height: SCREEN_PX.height, pointerEvents: 'none' }}
       >
-        <div style={{ width: SCREEN_PX.width, height: SCREEN_PX.height }}>
+        <div ref={raster} style={{ width: SCREEN_PX.width, height: SCREEN_PX.height, willChange: 'transform' }}>
           <HeroContent variant="screen" interactive={false} badgeActive={badgeActive} />
         </div>
       </Html>

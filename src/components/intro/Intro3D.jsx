@@ -43,7 +43,8 @@ export default function Intro3D() {
           onLeave: (self) => {
             passed.current = true
             // termina al instante el suavizado pendiente para que no se quede a medias
-            self.getTween()?.progress(1)
+            const tw = self.getTween?.()
+            if (tw && typeof tw.progress === 'function') tw.progress(1)
             gsap.set(overlay.current, { autoAlpha: 1 })
             setFrozen(true)
           },
@@ -85,7 +86,7 @@ export default function Intro3D() {
           frameloop={frozen ? 'never' : 'demand'}
           shadows
           flat // el tono (AgX) lo aplica el postprocesado
-          dpr={[1, 1.25]}
+          dpr={1} // fijo: cambiarlo en marcha obliga a recrear buffers (tirón)
           camera={{ fov: CAMERA.fov, position: CAMERA.start.position, near: 0.05, far: 30 }}
           gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
         >

@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import { AccumulativeShadows, Environment, RandomizedLight } from '@react-three/drei'
-import { Bloom, EffectComposer, N8AO, Noise, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { Bloom, EffectComposer, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import CameraRig from './CameraRig'
 import Monitor from './Monitor'
@@ -75,7 +75,6 @@ function BacklightLED() {
         <planeGeometry args={[2.6, 0.7]} />
         <meshBasicMaterial map={warm} transparent opacity={0.22} depthWrite={false} toneMapped={false} />
       </mesh>
-      <pointLight position={[0, 0.6, -0.9]} intensity={1.2} distance={1.6} decay={1.6} color="#f59e0b" />
     </group>
   )
 }
@@ -155,10 +154,10 @@ export default function DeskScene({ progress, htmlPortal, badgeActive }) {
 
       <CameraRig progress={progress} />
 
-      <EffectComposer multisampling={0} enableNormalPass={false}>
-        <N8AO halfRes quality="performance" aoRadius={0.12} distanceFalloff={0.6} intensity={2.2} color="#000000" />
-        <SMAA />
-        <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={0.7} />
+      {/* Postprocesado ligero: un solo pase combinado. Sin AO en pantalla (las sombras de contacto
+          ya están "horneadas" con AccumulativeShadows) → mucho menos coste por fotograma. */}
+      <EffectComposer multisampling={2} enableNormalPass={false}>
+        <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={0.7} resolutionScale={0.5} />
         <Noise opacity={0.025} />
         <Vignette offset={0.25} darkness={0.7} />
         <ToneMapping mode={ToneMappingMode.AGX} />

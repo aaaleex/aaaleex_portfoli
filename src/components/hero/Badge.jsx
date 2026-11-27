@@ -17,103 +17,136 @@ const WAVES = Array.from({ length: 14 }, (_, i) => {
 
 /**
  * Acreditación colgada de una cinta.
- * - El balanceo en reposo depende solo del reloj, así la versión del monitor 3D y la
- *   versión 2D se mueven igual y el fundido entre ambas no se nota.
- * - Si `interactive`, se puede agarrar y soltar: vuelve a su sitio con un muelle amortiguado.
- * - `active=false` la deja quieta (p. ej. dentro del monitor mientras la cámara hace zoom:
- *   repintar ese HTML en 3D en cada fotograma es lo que más frena el scroll).
+ * - Péndulo con física real (muelle + amortiguación), integrado a paso fijo para que se
+ *   comporte igual a 30, 60 o 144 fps. Se puede agarrar, lanzar y soltar.
+ * - El balanceo en reposo depende solo del reloj y se apaga suavemente cuando `active=false`:
+ *   así la versión del monitor 3D y la 2D terminan en la misma pose y el fundido no se nota.
+ * - Cambiar `active` NO reinicia la física (va por ref), por eso ya no da saltos.
  */
 export default function Badge({ interactive = true, active = true }) {
   const stage = useRef()
   const swing = useRef()
   const card = useRef()
+  const activeRef = useRef(active)
+  const wake = useRef(() => {})
+
+  useEffect(() => {
+    activeRef.current = active
+    wake.current()
+  }, [active])
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let raf = 0
-    let visible = active
-    let last = performance.now()
-    const s = { off: 0, vel: 0, dragging: false, target: 0 }
-
-    const idle = (t) => (reduce ? 0 : 2.4 * Math.sin(t * 1.05) + 0.7 * Math.sin(t * 2.3 + 1))
-
+    const STEP = 1 / 240
+    const K = 34 // rigidez del muelle (más alto = vuelve antes)
+    const C = 2.6 // amortiguación (más bajo = oscila más)
+    const s = { off: 0, vel: 0, amp: activeRef.current && !reduce ? 1 : 0, dragging: false, target: 0, acc: 0 }
+    let visible = true
+    let running = false
+    let last = 0
     let alive = true
-    const tick = (now) => {
-      if (!alive || !swing.current || !card.current) return
-      const dt = Math.min((now - last) / 1000, 0.05)
+
+    const idle = (t) => 2.4 * Math.sin(t * 1.05) + 0.7 * Math.sin(t * 2.3 + 1)
+
+    const render = (t) => {
+      const base = idle(t) * s.amp
+      const angle = base + s.off
+      const flutter = 10 * Math.sin(t * 0.7) * s.amp + Math.max(-22, Math.min(22, -s.vel * 0.1))
+      swing.current.style.transform = `translate3d(-50%,0,0) rotate(${angle.toFixed(3)}deg)`
+      card.current.style.transform = `rotateY(${flutter.toFixed(2)}deg) rotateX(${(-angle * 0.35).toFixed(2)}deg)`
+      return base
+    }
+
+    const tick = () => {
+      if (!alive || !swing.current) return
+      const now = performance.now()
+      const dt = Math.min((now - last) / 1000, 0.1)
       last = now
       const t = now / 1000
-      const base = idle(t)
-      if (s.dragging) {
-        const prev = s.off
-        s.off += (s.target - base - s.off) * Math.min(1, dt * 18)
-        s.vel = (s.off - prev) / Math.max(dt, 0.001)
-      } else {
-        // muelle amortiguado hacia el reposo
-        s.vel += (-38 * s.off - 3.2 * s.vel) * dt
-        s.off += s.vel * dt
+      const wantAmp = activeRef.current && !reduce ? 1 : 0
+      s.amp += (wantAmp - s.amp) * Math.min(1, dt * 2.5)
+
+      // física a paso fijo
+      s.acc += dt
+      const base = idle(t) * s.amp
+      while (s.acc >= STEP) {
+        if (s.dragging) {
+          // sigue al cursor con un muelle muy rígido y críticamente amortiguado
+          const goal = s.target - base
+          s.vel += (420 * (goal - s.off) - 41 * s.vel) * STEP
+        } else {
+          s.vel += (-K * s.off - C * s.vel) * STEP
+        }
+        s.off += s.vel * STEP
+        s.acc -= STEP
       }
-      const angle = base + s.off
-      const flutter = reduce ? 0 : 10 * Math.sin(t * 0.7) + Math.max(-25, Math.min(25, -s.vel * 0.12))
-      swing.current.style.transform = `translateX(-50%) rotate(${angle.toFixed(3)}deg)`
-      card.current.style.transform = `rotateY(${flutter.toFixed(2)}deg) rotateX(${(-angle * 0.4).toFixed(2)}deg)`
-      if (visible) raf = requestAnimationFrame(tick)
+      render(t)
+
+      const settled = !s.dragging && Math.abs(s.off) < 0.01 && Math.abs(s.vel) < 0.01 && s.amp < 0.002
+      if (settled) {
+        s.amp = 0
+        render(t)
+      }
+      if (visible && (!settled || wantAmp > 0)) requestAnimationFrame(tick)
+      else running = false
     }
+
+    const start = () => {
+      if (running || !alive || !visible) return
+      running = true
+      last = performance.now()
+      requestAnimationFrame(tick)
+    }
+    wake.current = start
 
     const io = new IntersectionObserver(([e]) => {
-      if (!alive) return
-      visible = e.isIntersecting && active
-      cancelAnimationFrame(raf)
-      if (visible) {
-        last = performance.now()
-        raf = requestAnimationFrame(tick)
-      }
+      visible = e.isIntersecting
+      if (visible) start()
     })
     io.observe(stage.current)
-    // un fotograma siempre (pose inicial); el bucle continúo solo si está activa
-    raf = requestAnimationFrame(tick)
+    render(performance.now() / 1000)
+    start()
 
-    // Arrastrar la acreditación
+    // Arrastre: el pivote sale del escenario (no de la tarjeta girada) → sin realimentación ni temblores
     const el = card.current
-    const pivot = () => {
-      const r = swing.current.getBoundingClientRect()
-      const st = stage.current.getBoundingClientRect()
-      return { x: st.left + st.width / 2, y: Math.min(r.top, st.top) }
-    }
     const angleTo = (e) => {
-      const p = pivot()
-      const a = Math.atan2(-(e.clientX - p.x), e.clientY - p.y) / DEG
-      return Math.max(-50, Math.min(50, a))
-    }
-    const down = (e) => {
-      if (!interactive) return
-      s.dragging = true
-      s.target = angleTo(e)
-      el.setPointerCapture(e.pointerId)
-      el.style.cursor = 'grabbing'
+      const st = stage.current.getBoundingClientRect()
+      const px = st.left + st.width / 2
+      const py = st.top - st.height * 0.04
+      const a = Math.atan2(-(e.clientX - px), Math.max(20, e.clientY - py)) / DEG
+      return Math.max(-55, Math.min(55, a))
     }
     const move = (e) => {
       if (s.dragging) s.target = angleTo(e)
     }
     const up = () => {
+      if (!s.dragging) return
       s.dragging = false
       el.style.cursor = ''
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', up)
+    }
+    const down = (e) => {
+      if (!interactive) return
+      e.preventDefault()
+      s.dragging = true
+      s.target = angleTo(e)
+      el.style.cursor = 'grabbing'
+      window.addEventListener('pointermove', move, { passive: true })
+      window.addEventListener('pointerup', up)
+      window.addEventListener('pointercancel', up)
+      start()
     }
     el.addEventListener('pointerdown', down)
-    el.addEventListener('pointermove', move)
-    el.addEventListener('pointerup', up)
-    el.addEventListener('pointercancel', up)
 
     return () => {
       alive = false
-      cancelAnimationFrame(raf)
       io.disconnect()
       el.removeEventListener('pointerdown', down)
-      el.removeEventListener('pointermove', move)
-      el.removeEventListener('pointerup', up)
-      el.removeEventListener('pointercancel', up)
+      up()
     }
-  }, [interactive, active])
+  }, [interactive])
 
   const [first, ...rest] = profile.shortName.toUpperCase().split(' ')
 

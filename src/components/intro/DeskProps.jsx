@@ -26,14 +26,12 @@ export function Desk() {
         receiveShadow
         castShadow
       >
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           map={tex.map}
           roughnessMap={tex.roughnessMap}
           normalMap={tex.normalMap}
           normalScale={[0.25, 0.25]}
           roughness={0.55}
-          clearcoat={0.35}
-          clearcoatRoughness={0.35}
         />
       </RoundedBox>
       {[-legX, legX].map((x) => (
