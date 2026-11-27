@@ -1,0 +1,54 @@
+import { profile } from '../../data/profile'
+import { Icon } from './ui'
+
+export default function Footer() {
+  const links = [
+    { href: `mailto:${profile.email}`, label: profile.email, icon: Icon.mail },
+    { href: profile.github, label: `github.com/${profile.githubUser}`, icon: Icon.github },
+    { href: profile.linkedin, label: 'LinkedIn', icon: Icon.linkedin },
+  ]
+
+  return (
+    <footer id="contacto" className="bg-ink text-slate-300">
+      <div className="mx-auto max-w-6xl px-6 py-20 md:px-10">
+        <div className="grid items-end gap-10 md:grid-cols-[1.4fr_1fr]">
+          <div data-reveal>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan">Contacto</p>
+            <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+              ¿Buscas a alguien con ganas de aprender y construir?
+            </h2>
+            <a
+              href={profile.cvPdf}
+              download
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-3.5 font-semibold text-ink shadow-[0_0_40px_-8px_rgba(34,211,238,0.7)] transition-transform hover:-translate-y-0.5"
+            >
+              <Icon.download className="h-5 w-5" /> Descargar CV (PDF)
+            </a>
+          </div>
+          <ul className="space-y-3" data-reveal>
+            {links.map(({ href, label, icon: I }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target={href.startsWith('mailto') ? undefined : '_blank'}
+                  rel="noreferrer"
+                  className="group flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 transition-colors hover:border-cyan/50 hover:text-white"
+                >
+                  <I className="h-5 w-5 text-cyan" />
+                  <span className="flex-1 truncate">{label}</span>
+                  <Icon.arrow className="h-4 w-4 opacity-40 transition-opacity group-hover:opacity-100" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-slate-500">
+          <span>
+            © {new Date().getFullYear()} {profile.name}
+          </span>
+          <span>{profile.location}</span>
+        </div>
+      </div>
+    </footer>
+  )
+}

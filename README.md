@@ -1,57 +1,48 @@
+# Portfolio · Àlex Angulo Valdés
 
-# Àlex Angulo Valdés
+Currículum web interactivo: escritorio 3D → zoom al monitor con el scroll → CV editorial en 2D.
 
-Técnico en Desarrollo de Aplicaciones Multiplataforma (DAM) en formación. Residente en Castelldefels, Barcelona.
+**Stack:** React 19 · Vite · Tailwind CSS v4 · Three.js (@react-three/fiber + drei) · GSAP ScrollTrigger
 
-Me considero una persona responsable, motivada y con alta capacidad de adaptación. Mi enfoque actual está en aplicar mis habilidades técnicas en entornos dinámicos y seguir aprendiendo en el sector del desarrollo de software.
+## Arrancar
 
----
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build         # genera /dist para desplegar (Vercel, Netlify…)
+npm run build:single  # genera dist-single/index.html: un solo archivo con todo dentro
+```
 
-### Tecnologías y conocimientos
+Si creas el proyecto desde cero, estas son las dependencias:
 
-<p align="center">
-  <marquee behavior="scroll" direction="left" scrollamount="6">
-    <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white" alt="Java" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JS" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white" alt="SQL" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/Odoo-714B67?style=flat&logo=odoo&logoColor=white" alt="Odoo" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white" alt="HTML5" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white" alt="CSS3" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" alt="Git" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub" height="25" /> &nbsp;
-    <img src="https://img.shields.io/badge/Trello-0052CC?style=flat&logo=trello&logoColor=white" alt="Trello" height="25" />
-  </marquee>
-</p>
+```bash
+npm create vite@latest portfolio -- --template react
+cd portfolio
+npm install three @react-three/fiber @react-three/drei gsap @gsap/react \
+  @fontsource-variable/inter @fontsource-variable/space-grotesk @fontsource/jetbrains-mono
+npm install -D tailwindcss @tailwindcss/vite
+```
 
----
+## Dónde tocar
 
-### Formación académica
+| Qué | Archivo |
+| --- | --- |
+| Textos, fechas, proyectos, enlaces, foto | `src/data/profile.js` |
+| Foto de la acreditación | `src/assets/badge-photo.webp` |
+| Acreditación con cinta | `src/components/hero/Badge.jsx` |
+| PDF del CV | `public/cv-alex-angulo.pdf` (sustitúyelo por el tuyo) |
+| Capturas de proyectos | `src/assets/projects/` |
+| Tamaño del monitor, cámara y fases del scroll | `src/components/intro/config.js` |
+| Objetos del escritorio | `src/components/intro/DeskProps.jsx` |
 
-*   **Cicle Superior d'Informàtica (DAM)** | En curso | La Salle Gràcia
-*   **Bachillerato Tecnológico (CIT)** | 2023 - 2025 | Sant Gabriel Viladecans
+## Cómo funciona
 
----
+1. **Escena 1** — `Intro3D` fija la sección (`pin: true`) y pinta el escritorio. La cabecera del monitor es HTML real
+   (`<Html transform>` de drei) maquetado a 2520×1080 px, por eso el texto se ve nítido. El ratón mueve la cámara (paralaje).
+2. **Escena 2** — un timeline de GSAP con `scrub: 1` lleva `progress.p` de 0 a 1; `CameraRig` interpola posición y
+   objetivo de la cámara hasta que la pantalla llena el viewport y los marcos quedan fuera.
+3. **Escena 3** — se funde con la misma cabecera en 2D (mismas medidas en unidades `cqh`, así coinciden), el canvas
+   pasa a `frameloop="never"` y se oculta para liberar GPU, y empieza el cuerpo claro (`#F8F9FA` / `#111827`).
 
-### Idiomas y Soft Skills
-
-*   **Idiomas:** Castellano (Nativo), Catalán (Nativo), Inglés (B1).
-*   **Aptitudes:** Trabajo en equipo, compromiso, resolución de problemas y aprendizaje continuo.
-
----
-
-### Contacto
-*   **Email:** [alex.angulo.valdes@gmail.com](mailto:alex.angulo.valdes@gmail.com)
-*   **GitHub:** [github.com/alexangulovaldes-del](https://github.com/alexangulovaldes-del)
-*   **Linkedin:** [https://www.linkedin.com](https://www.linkedin.com/in/%C3%A0lex-angulo-vald%C3%A9s-a45094389/)
-*   **Ubicación:** Castelldefels, Barcelona.
-
----
-
-### Proyectos destacados
-
-| Proyecto | Descripción | Tecnologías | Estado |
-| :--- | :--- | :--- | :--- |
-| **[Interactive CV Web](https://lexangulovaldes-9qmyw7uux-alexs-projects-095303d8.vercel.app)** | Versión web de mi currículum profesional con diseño basado en tarjetas y sliders para una navegación fluida. | ![HTML5](https://img.shields.io/badge/-HTML5-E34F26) ![CSS3](https://img.shields.io/badge/-CSS3-1572B6) | ![Finalizado](https://img.shields.io/badge/-Finalizado-brightgreen) |
-| **[Travel Dashboard Web](https://github.com/LSG-markup-lang/0373-dam-pr2-aaaleex)** | Panel interactivo que permite seleccionar un destino para visualizar datos en tiempo real como clima, precipitaciones y conversión de moneda. | ![HTML5](https://img.shields.io/badge/-HTML5-E34F26) ![CSS3](https://img.shields.io/badge/-CSS3-1572B6) ![JS](https://img.shields.io/badge/-JS-F7DF1E) | ![Finalizado](https://img.shields.io/badge/-Finalizado-brightgreen) |
-| **[Python Game Project](https://github.com/La-Salle-Gracia-FP/25-26-python-game-alexangulovaldes-del)** | Desarrollo de un videojuego interactivo utilizando Python y la librería Pygame, enfocando la lógica en el control de eventos y mecánicas de juego. | ![Python](https://img.shields.io/badge/-Python-3776AB) | ![Finalizado](https://img.shields.io/badge/-Finalizado-brightgreen) |
+**Móvil / tablet / sin WebGL / "reducir movimiento":** `useExperienceMode` salta el 3D; se muestra la cabecera 2D con una
+acreditación y three.js ni siquiera se descarga.

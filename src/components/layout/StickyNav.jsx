@@ -1,0 +1,54 @@
+import { useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
+import { nav, profile } from '../../data/profile'
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+/** Barra oscura fija que aparece en cuanto empieza el cuerpo del CV. */
+export default function StickyNav({ triggerId = 'cv' }) {
+  const bar = useRef()
+
+  useGSAP(() => {
+    gsap.set(bar.current, { yPercent: -110 })
+    ScrollTrigger.create({
+      trigger: `#${triggerId}`,
+      start: 'top 80px',
+      end: 'max',
+      // onToggle se re-evalúa en cada refresh (p. ej. cuando el tramo 3D añade su altura)
+      onToggle: (self) =>
+        gsap.to(bar.current, {
+          yPercent: self.isActive ? 0 : -110,
+          duration: self.isActive ? 0.45 : 0.3,
+          ease: self.isActive ? 'power3.out' : 'power2.in',
+          overwrite: true,
+        }),
+    })
+  })
+
+  return (
+    <header ref={bar} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
+        <a href="#top" className="font-display text-lg font-bold tracking-tight text-white">
+          {profile.initials}
+          <span className="text-cyan">.</span>
+        </a>
+        <nav className="hidden gap-8 font-mono text-[13px] text-slate-400 md:flex">
+          {nav.map((n) => (
+            <a key={n.id} href={`#${n.id}`} className="transition-colors hover:text-white">
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <a
+          href={profile.cvPdf}
+          download
+          className="rounded-full border border-cyan/40 px-4 py-1.5 font-mono text-xs text-cyan transition-colors hover:bg-cyan hover:text-ink"
+        >
+          CV.pdf
+        </a>
+      </div>
+    </header>
+  )
+}
