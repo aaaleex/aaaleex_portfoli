@@ -1,4 +1,4 @@
-import { about, languages } from '../../data/profile'
+import { about } from '../../data/profile'
 import { SectionLabel } from './ui'
 
 export default function About() {
@@ -16,17 +16,6 @@ export default function About() {
         ))}
       </div>
 
-      <div className="mt-10" data-reveal>
-        <p className="mb-3 text-sm font-semibold text-text">Idiomas</p>
-        <div className="grid grid-cols-3 gap-3">
-          {languages.map((l) => (
-            <div key={l.name} className="rounded-xl border border-line bg-white p-4">
-              <p className="text-sm font-semibold text-text">{l.name}</p>
-              <p className="font-mono text-xs text-muted">{l.level}</p>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
   )
 }

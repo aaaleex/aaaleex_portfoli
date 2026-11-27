@@ -28,34 +28,97 @@ export const about = [
   'Fuera de clase construyo proyectos propios centrados en interfaces interactivas: una PWA para organizar el día a día como estudiante y un shooter 3D que corre en el navegador con Three.js. Soy responsable, me adapto rápido y disfruto trabajando en equipo.',
 ]
 
-// Lenguajes que ya uso con soltura
-export const coreSkills = [
+// Lenguajes de programación. status: 'uso' (ya lo uso con soltura) | 'aprendiendo' (este curso)
+// Cada uno se muestra como un archivo en el editor de la sección Habilidades.
+export const codeLanguages = [
   {
     name: 'Java',
-    tag: 'Lenguaje principal',
-    text: 'Programación orientada a objetos, APIs REST con Spring Boot y tests con JUnit y Mockito.',
+    file: 'Hola.java',
+    ext: 'JV',
+    status: 'uso',
     color: '#f97316',
+    text: 'Programación orientada a objetos, APIs REST con Spring Boot y tests con JUnit y Mockito.',
+    code: `public class Hola {
+  public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    String nombre = scanner.nextLine();
+    System.out.println("Hola, " + nombre);
+  }
+}`,
   },
   {
     name: 'Python',
-    tag: 'Scripts',
-    text: 'Scripts y herramientas propias, como la exportación de modelos 3D con Blender (bpy) de Rift Shooter.',
+    file: 'oleada.py',
+    ext: 'PY',
+    status: 'uso',
     color: '#facc15',
+    text: 'Scripts y herramientas propias, un videojuego con Pygame y la exportación de modelos 3D con Blender.',
+    code: `def puntuacion(enemigos):
+    return sum(e.puntos for e in enemigos if e.derrotado)
+
+# muestra la puntuación de la ronda
+print(f"Puntos: {puntuacion(oleada)}")`,
   },
   {
     name: 'SQL',
-    tag: 'Bases de datos',
-    text: 'Diseño de bases de datos relacionales y consultas. También he trabajado con MongoDB.',
+    file: 'consulta.sql',
+    ext: 'SQL',
+    status: 'uso',
     color: '#38bdf8',
+    text: 'Diseño de bases de datos relacionales y consultas. También he trabajado con MongoDB.',
+    code: `SELECT a.nombre, COUNT(m.id) AS modulos
+FROM alumnos a
+JOIN matriculas m ON m.alumno_id = a.id
+GROUP BY a.nombre
+ORDER BY modulos DESC;`,
   },
-]
-
-// Lo que estoy aprendiendo este curso
-export const learningSkills = [
-  { name: 'Kotlin', text: 'Apps Android con Jetpack Compose', color: '#a78bfa' },
-  { name: 'Swift', text: 'Desarrollo para iOS', color: '#fb7185' },
-  { name: 'PHP', text: 'Desarrollo web en servidor', color: '#818cf8' },
-  { name: 'C#', text: 'Aplicaciones con .NET', color: '#4ade80' },
+  {
+    name: 'Kotlin',
+    file: 'Saludo.kt',
+    ext: 'KT',
+    status: 'aprendiendo',
+    color: '#a78bfa',
+    text: 'Apps Android con Jetpack Compose en Desarrollo de interfaces.',
+    code: `@Composable
+fun Saludo(nombre: String) {
+    Text(text = "Hola, $nombre!")
+}`,
+  },
+  {
+    name: 'Swift',
+    file: 'ContentView.swift',
+    ext: 'SW',
+    status: 'aprendiendo',
+    color: '#fb7185',
+    text: 'Primeros pasos en desarrollo para iOS con SwiftUI.',
+    code: `struct ContentView: View {
+    var body: some View {
+        Text("Hola, mundo")
+    }
+}`,
+  },
+  {
+    name: 'PHP',
+    file: 'index.php',
+    ext: 'PHP',
+    status: 'aprendiendo',
+    color: '#818cf8',
+    text: 'Desarrollo web en el servidor.',
+    code: `<?php
+$nombre = $_GET['nombre'] ?? 'mundo';
+echo "Hola, " . htmlspecialchars($nombre);`,
+  },
+  {
+    name: 'C#',
+    file: 'Program.cs',
+    ext: 'C#',
+    status: 'aprendiendo',
+    color: '#4ade80',
+    text: 'Aplicaciones de escritorio y consola con .NET.',
+    code: `var tareas = new List<string> { "DAM", "Portfolio" };
+foreach (var t in tareas)
+    Console.WriteLine($"- {t}");`,
+  },
 ]
 
 // Herramientas y tecnologías con las que he trabajado
@@ -64,10 +127,11 @@ export const tools = [
   'JUnit', 'Mockito', 'Supabase', 'Vercel', 'PWA', 'Trello', 'VS Code',
 ]
 
+// Idiomas con su nivel en el Marco Común Europeo (A1 → C2)
 export const languages = [
-  { name: 'Castellano', level: 'Nativo' },
-  { name: 'Català', level: 'Nativo' },
-  { name: 'English', level: 'B1' },
+  { name: 'Castellano', native: 'Español', level: 'Nativo', cefr: 6, note: 'Lengua materna' },
+  { name: 'Català', native: 'Catalán', level: 'Nativo', cefr: 6, note: 'Lengua materna · estudios en catalán' },
+  { name: 'English', native: 'Inglés', level: 'B1', cefr: 3, note: 'Intermedio' },
 ]
 
 export const studies = [

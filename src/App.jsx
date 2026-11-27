@@ -9,6 +9,7 @@ import { heroExitTween } from './components/hero/heroExit'
 import StickyNav from './components/layout/StickyNav'
 import About from './components/cv/About'
 import Timeline from './components/cv/Timeline'
+import Languages from './components/cv/Languages'
 import Projects from './components/cv/Projects'
 import Skills from './components/cv/Skills'
 import Footer from './components/cv/Footer'
@@ -110,6 +111,9 @@ export default function App() {
               </div>
               <div className="lg:col-span-6">
                 <Timeline />
+                <div className="mt-12">
+                  <Languages />
+                </div>
               </div>
             </div>
             <div className="mt-24">
