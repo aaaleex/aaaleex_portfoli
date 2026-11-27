@@ -10,7 +10,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
  * y añade un paralaje suave con el ratón que se apaga al entrar en la pantalla.
  */
 export default function CameraRig({ progress }) {
-  const { camera, size } = useThree()
+  const { camera, size, invalidate } = useThree()
   const pointer = useRef({ x: 0, y: 0, sx: 0, sy: 0 })
 
   const v = useMemo(
@@ -40,12 +40,14 @@ export default function CameraRig({ progress }) {
     const onMove = (e) => {
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1
       pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1
+      invalidate() // el canvas solo dibuja cuando algo cambia (frameloop="demand")
     }
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
-  }, [])
+  }, [invalidate])
 
-  useFrame((state, delta) => {
+  useFrame((_, rawDelta) => {
+    const delta = Math.min(rawDelta, 1 / 30) // tras un rato sin dibujar, evita saltos
     const raw = THREE.MathUtils.clamp(progress.current.p / PHASES.zoomEnd, 0, 1)
     const t = easeInOut(raw)
 
@@ -58,9 +60,10 @@ export default function CameraRig({ progress }) {
     p.sx += (p.x - p.sx) * k
     p.sy += (p.y - p.sy) * k
     const amount = (1 - t) * (1 - t)
-    const idle = Math.sin(state.clock.elapsedTime * 0.4) * 0.02 * amount
+    // mientras el paralaje no haya llegado a su sitio, pide otro fotograma
+    if (Math.abs(p.x - p.sx) > 1e-4 || Math.abs(p.y - p.sy) > 1e-4) invalidate()
 
-    v.pos.x += (p.sx * 0.28 + idle) * amount
+    v.pos.x += p.sx * 0.28 * amount
     v.pos.y += -p.sy * 0.12 * amount
 
     camera.position.copy(v.pos)

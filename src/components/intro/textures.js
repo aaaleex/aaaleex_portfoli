@@ -76,7 +76,11 @@ export function walnut() {
     g.fillStyle = `rgba(20,10,5,${rand() * 0.35})`
     g.fillRect(x, y, 2 + rand() * 6, 1)
   }
-  return { map: toTexture(c), roughnessMap: toTexture(r, { srgb: false }) }
+  return {
+    map: toTexture(c),
+    roughnessMap: toTexture(r, { srgb: false }),
+    normalMap: normalFrom(c, { strength: 3, size: 1024 }),
+  }
 }
 
 /** Ruido fino reutilizable (yeso de pared, fieltro, suelo). */
@@ -139,4 +143,34 @@ export function glow(color = '#22d3ee') {
   g.fillStyle = grd
   g.fillRect(0, 0, 256, 256)
   return toTexture(c)
+}
+
+/**
+ * Mapa de normales a partir de la luminancia de un canvas (relieve de vetas, poros, fibras).
+ * Da a la madera, el yeso y el fieltro un relieve que reacciona a la luz.
+ */
+export function normalFrom(canvas, { strength = 2, repeat = [1, 1], size = 512 } = {}) {
+  const [c, g] = makeCanvas(size, size * (canvas.height / canvas.width))
+  g.drawImage(canvas, 0, 0, c.width, c.height)
+  const { width: w, height: h } = c
+  const src = g.getImageData(0, 0, w, h).data
+  const out = g.createImageData(w, h)
+  const lum = (x, y) => {
+    const i = (((y + h) % h) * w + ((x + w) % w)) * 4
+    return (src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114) / 255
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = (lum(x + 1, y) - lum(x - 1, y)) * strength
+      const dy = (lum(x, y + 1) - lum(x, y - 1)) * strength
+      const len = Math.hypot(dx, dy, 1)
+      const i = (y * w + x) * 4
+      out.data[i] = ((-dx / len) * 0.5 + 0.5) * 255
+      out.data[i + 1] = ((dy / len) * 0.5 + 0.5) * 255
+      out.data[i + 2] = ((1 / len) * 0.5 + 0.5) * 255
+      out.data[i + 3] = 255
+    }
+  }
+  g.putImageData(out, 0, 0)
+  return toTexture(c, { srgb: false, repeat })
 }

@@ -15,8 +15,9 @@ export function useSmoothScroll() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const lenis = new Lenis({
-      lerp: 0.085,
-      wheelMultiplier: 0.9,
+      // más alto = responde antes a la rueda (menos sensación de retraso), sigue siendo suave
+      lerp: 0.14,
+      wheelMultiplier: 1,
       smoothWheel: true,
       anchors: { offset: -72, duration: 1.4 },
     })

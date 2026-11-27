@@ -20,8 +20,10 @@ const WAVES = Array.from({ length: 14 }, (_, i) => {
  * - El balanceo en reposo depende solo del reloj, así la versión del monitor 3D y la
  *   versión 2D se mueven igual y el fundido entre ambas no se nota.
  * - Si `interactive`, se puede agarrar y soltar: vuelve a su sitio con un muelle amortiguado.
+ * - `active=false` la deja quieta (p. ej. dentro del monitor mientras la cámara hace zoom:
+ *   repintar ese HTML en 3D en cada fotograma es lo que más frena el scroll).
  */
-export default function Badge({ interactive = true }) {
+export default function Badge({ interactive = true, active = true }) {
   const stage = useRef()
   const swing = useRef()
   const card = useRef()
@@ -29,7 +31,7 @@ export default function Badge({ interactive = true }) {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
-    let visible = true
+    let visible = active
     let last = performance.now()
     const s = { off: 0, vel: 0, dragging: false, target: 0 }
 
@@ -60,7 +62,7 @@ export default function Badge({ interactive = true }) {
 
     const io = new IntersectionObserver(([e]) => {
       if (!alive) return
-      visible = e.isIntersecting
+      visible = e.isIntersecting && active
       cancelAnimationFrame(raf)
       if (visible) {
         last = performance.now()
@@ -68,6 +70,7 @@ export default function Badge({ interactive = true }) {
       }
     })
     io.observe(stage.current)
+    // un fotograma siempre (pose inicial); el bucle continúo solo si está activa
     raf = requestAnimationFrame(tick)
 
     // Arrastrar la acreditación
@@ -110,7 +113,7 @@ export default function Badge({ interactive = true }) {
       el.removeEventListener('pointerup', up)
       el.removeEventListener('pointercancel', up)
     }
-  }, [interactive])
+  }, [interactive, active])
 
   const [first, ...rest] = profile.shortName.toUpperCase().split(' ')
 

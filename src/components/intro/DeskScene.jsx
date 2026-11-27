@@ -1,11 +1,15 @@
-import { useMemo } from 'react'
-import { AccumulativeShadows, Environment, Lightformer, RandomizedLight, Sparkles } from '@react-three/drei'
+import { useLayoutEffect, useMemo, useRef } from 'react'
+import { useTexture } from '@react-three/drei'
+import * as THREE from 'three'
+import { AccumulativeShadows, Environment, RandomizedLight } from '@react-three/drei'
 import { Bloom, EffectComposer, N8AO, Noise, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import CameraRig from './CameraRig'
 import Monitor from './Monitor'
-import { glow, noise } from './textures'
+import { glow, noise, normalFrom } from './textures'
+import envUrl from '../../assets/env-apartment.jpg'
 import {
+  Cables,
   Desk,
   DeskMat,
   DESK_Y,
@@ -22,6 +26,7 @@ import {
 
 function Room() {
   const wall = useMemo(() => noise({ size: 512, base: '#171c26', spread: 10, seed: 5, repeat: [4, 2] }), [])
+  const wallN = useMemo(() => normalFrom(wall.image, { strength: 3, repeat: [4, 2], size: 512 }), [wall])
   const floor = useMemo(() => noise({ size: 512, base: '#14110f', spread: 16, seed: 9, repeat: [6, 6], streaks: true }), [])
   return (
     <group>
@@ -31,7 +36,7 @@ function Room() {
       </mesh>
       <mesh position={[0, 2.5, -1.2]} receiveShadow>
         <planeGeometry args={[12, 5]} />
-        <meshStandardMaterial map={wall} roughness={0.95} />
+        <meshStandardMaterial map={wall} normalMap={wallN} normalScale={[0.5, 0.5]} roughness={0.95} />
       </mesh>
       <mesh position={[-2.2, 2.5, 1]} rotation={[0, Math.PI / 2, 0]} receiveShadow>
         <planeGeometry args={[6, 5]} />
@@ -75,7 +80,35 @@ function BacklightLED() {
   )
 }
 
-export default function DeskScene({ progress, htmlPortal }) {
+function SceneEnvironment() {
+  const tex = useTexture(envUrl)
+  tex.mapping = THREE.EquirectangularReflectionMapping
+  tex.colorSpace = THREE.SRGBColorSpace
+  return <Environment map={tex} environmentIntensity={0.32} environmentRotation={[0, Math.PI * 0.6, 0]} />
+}
+
+/** Luz fría de luna desde la izquierda: tiñe la pared y da contraste frío/cálido con la lámpara. */
+function MoonLight() {
+  const light = useRef()
+  useLayoutEffect(() => {
+    light.current.target.position.set(0.1, 1.0, -1.15)
+    light.current.target.updateMatrixWorld()
+  }, [])
+  return (
+    <spotLight
+      ref={light}
+      position={[-2.0, 2.3, 0.9]}
+      angle={0.5}
+      penumbra={0.8}
+      intensity={9}
+      distance={6}
+      decay={1.2}
+      color="#9db8ff"
+    />
+  )
+}
+
+export default function DeskScene({ progress, htmlPortal, badgeActive }) {
   return (
     <>
       <color attach="background" args={['#07090d']} />
@@ -84,13 +117,9 @@ export default function DeskScene({ progress, htmlPortal }) {
       <ambientLight intensity={0.08} />
       <hemisphereLight args={['#64748b', '#0b0d12', 0.35]} />
 
-      {/* Reflejos suaves en metales y barniz, sin descargar HDRI */}
-      <Environment resolution={128} frames={1}>
-        <Lightformer form="rect" intensity={0.8} position={[0, 3, 2]} scale={[5, 1, 1]} color="#cbd5e1" />
-        <Lightformer form="rect" intensity={2} position={[0, 1.1, -1]} scale={[2, 0.3, 1]} color="#22d3ee" />
-        <Lightformer form="circle" intensity={3} position={[1.2, 1.6, 0]} scale={0.6} color="#ffc98f" />
-        <Lightformer form="rect" intensity={1} position={[0, 1.1, 1.5]} rotation={[0, Math.PI, 0]} scale={[1.5, 0.6, 1]} color="#b9e6ff" />
-      </Environment>
+      {/* Entorno real (HDRI de interior de Poly Haven pasado a JPEG ligero): reflejos creíbles */}
+      <SceneEnvironment />
+      <MoonLight />
 
       <Room />
       <WallDecor />
@@ -101,8 +130,8 @@ export default function DeskScene({ progress, htmlPortal }) {
       <AccumulativeShadows
         position={[0, DESK_Y + 0.0006, -0.12]}
         scale={[2.2, 0.78]}
-        frames={60}
-        temporal
+        frames={50}
+        temporal={false}
         alphaTest={0.75}
         opacity={0.9}
         color="#000000"
@@ -112,7 +141,7 @@ export default function DeskScene({ progress, htmlPortal }) {
       </AccumulativeShadows>
 
       <DeskMat />
-      <Monitor portal={htmlPortal} />
+      <Monitor portal={htmlPortal} badgeActive={badgeActive} />
       <Speaker x={-0.6} />
       <Speaker x={0.6} />
       <Keyboard />
@@ -122,9 +151,7 @@ export default function DeskScene({ progress, htmlPortal }) {
       <Phone />
       <Lamp />
       <Plant />
-
-      {/* Motas de polvo en el haz de la lámpara */}
-      <Sparkles count={24} scale={[0.4, 0.4, 0.3]} position={[0.5, 1.0, -0.15]} size={0.5} speed={0.12} opacity={0.2} color="#ffd9a8" />
+      <Cables />
 
       <CameraRig progress={progress} />
 

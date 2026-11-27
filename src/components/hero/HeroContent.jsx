@@ -7,7 +7,7 @@ import Badge from './Badge'
  *  - variant="full":    a pantalla completa al terminar el zoom
  *  - variant="stacked": cabecera 2D en móvil / sin WebGL
  */
-export default function HeroContent({ variant = 'full', interactive = true }) {
+export default function HeroContent({ variant = 'full', interactive = true, badgeActive = true }) {
   const [first, ...rest] = profile.shortName.split(' ')
   const stacked = variant === 'stacked'
 
@@ -15,10 +15,12 @@ export default function HeroContent({ variant = 'full', interactive = true }) {
     <div className={`hero ${stacked ? 'hero--stacked' : 'h-full w-full'}`} aria-hidden={!interactive}>
       <div className="hero__grid" />
       <div className="hero__navline" />
+      {/* Reflejo del cristal: solo dentro del monitor 3D */}
+      {variant === 'screen' && <div className="hero__glass" />}
 
       <div className="hero__frame">
         {/* Acreditación colgada de una cinta (va detrás del menú) */}
-        <Badge interactive={interactive} />
+        <Badge interactive={interactive} active={badgeActive} />
 
         <nav className="hero__nav">
           <span className="hero__logo">

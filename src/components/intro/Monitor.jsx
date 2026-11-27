@@ -16,7 +16,7 @@ const alu = { color: '#a3a8b0', metalness: 1, roughness: 0.28 }
  * `portal`: ref a un contenedor DOM estable donde drei monta el HTML (evita que el
  * nodo se recree cuando el canvas todavía no está insertado en el documento).
  */
-export default function Monitor({ portal }) {
+export default function Monitor({ portal, badgeActive }) {
   const [x, y, z] = SCREEN.center
   const outerW = SCREEN.width + BEZEL * 2
   const outerH = SCREEN.height + BEZEL + CHIN
@@ -50,7 +50,7 @@ export default function Monitor({ portal }) {
         <meshStandardMaterial {...alu} />
       </mesh>
       <RoundedBox args={[0.24, 0.008, 0.17]} radius={0.003} smoothness={3} position={[x, DESK_Y + 0.004, z - 0.05]} castShadow receiveShadow>
-        <meshStandardMaterial {...alu} />
+        <meshStandardMaterial color="#8a9098" metalness={0.9} roughness={0.5} />
       </RoundedBox>
 
       {/* Panel apagado de respaldo (se ve detrás si el HTML tarda en montar) */}
@@ -64,7 +64,7 @@ export default function Monitor({ portal }) {
         position={[x, y, z + 0.01]}
         width={SCREEN.width}
         height={SCREEN.height}
-        intensity={2.2}
+        intensity={1.5}
         color="#b9e6ff"
       />
 
@@ -78,7 +78,7 @@ export default function Monitor({ portal }) {
         style={{ width: SCREEN_PX.width, height: SCREEN_PX.height, pointerEvents: 'none' }}
       >
         <div style={{ width: SCREEN_PX.width, height: SCREEN_PX.height }}>
-          <HeroContent variant="screen" interactive={false} />
+          <HeroContent variant="screen" interactive={false} badgeActive={badgeActive} />
         </div>
       </Html>
 

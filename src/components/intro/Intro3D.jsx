@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { PerformanceMonitor } from '@react-three/drei'
+import { Suspense, useRef, useState } from 'react'
+import { Canvas, invalidate } from '@react-three/fiber'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -24,8 +23,8 @@ export default function Intro3D() {
   const progress = useRef({ p: 0 })
   const passed = useRef(false)
   const [frozen, setFrozen] = useState(false)
-  // Resolución adaptativa: baja sola si el equipo no llega a 60 fps
-  const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, 1.4))
+  // 'rest': escritorio quieto · 'zoom': entrando al monitor · 'screen': cabecera 2D visible
+  const [phase, setPhase] = useState('rest')
 
   useGSAP(
     () => {
@@ -36,7 +35,7 @@ export default function Intro3D() {
           start: 'top top',
           end: '+=260%',
           pin: true,
-          scrub: 0.6, // Lenis ya suaviza la rueda: menos retardo y sin efecto «goma»
+          scrub: true, // sin retardo extra: Lenis ya suaviza la rueda
           anticipatePin: 1,
           refreshPriority: 1, // se calcula antes que los triggers del CV, que dependen de su altura
           // Si se salta de golpe más allá del tramo (menú, recarga a mitad de página),
@@ -54,7 +53,10 @@ export default function Intro3D() {
           },
         },
         onUpdate: () => {
-          setFrozen(passed.current || progress.current.p >= 0.995)
+          const p = progress.current.p
+          setFrozen(passed.current || p >= 0.995)
+          setPhase(p < 0.01 ? 'rest' : p < PHASES.overlayStart - 0.02 ? 'zoom' : 'screen')
+          invalidate() // dibuja un fotograma nuevo solo cuando el scroll cambia
         },
       })
 
@@ -79,15 +81,17 @@ export default function Intro3D() {
     <section ref={section} className="relative h-screen w-full overflow-hidden bg-night">
       <div ref={canvasWrap} className="absolute inset-0" style={{ visibility: frozen ? 'hidden' : 'visible' }}>
         <Canvas
-          frameloop={frozen ? 'never' : 'always'}
+          // "demand": solo dibuja cuando cambia el scroll o el ratón (no 60 veces por segundo en reposo)
+          frameloop={frozen ? 'never' : 'demand'}
           shadows
           flat // el tono (AgX) lo aplica el postprocesado
-          dpr={dpr}
+          dpr={[1, 1.25]}
           camera={{ fov: CAMERA.fov, position: CAMERA.start.position, near: 0.05, far: 30 }}
           gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
         >
-          <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.4)} flipflops={3} onFallback={() => setDpr(1)} />
-          <DeskScene progress={progress} htmlPortal={htmlLayer} />
+          <Suspense fallback={null}>
+            <DeskScene progress={progress} htmlPortal={htmlLayer} badgeActive={phase === 'rest'} />
+          </Suspense>
         </Canvas>
         {/* Capa donde drei coloca el HTML del monitor (encima del canvas) */}
         <div ref={htmlLayer} className="pointer-events-none absolute inset-0" />
@@ -96,7 +100,7 @@ export default function Intro3D() {
       {/* Escena 3: la cabecera ya en 2D, a pantalla completa y nítida */}
       <div ref={overlay} className="invisible absolute inset-0 z-10 opacity-0">
         <div ref={exitLayer} className="h-full w-full origin-top">
-          <HeroContent variant="full" interactive={frozen} />
+          <HeroContent variant="full" interactive={frozen} badgeActive={phase === 'screen'} />
         </div>
       </div>
     </section>

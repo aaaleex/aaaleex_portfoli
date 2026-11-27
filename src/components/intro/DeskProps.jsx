@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import { noise, poster, walnut } from './textures'
+import { noise, normalFrom, poster, walnut } from './textures'
 
 export const DESK_Y = 0.775 // superficie del escritorio
 const DESK = { w: 2.2, d: 0.78, t: 0.035, z: -0.12 }
@@ -29,6 +29,8 @@ export function Desk() {
         <meshPhysicalMaterial
           map={tex.map}
           roughnessMap={tex.roughnessMap}
+          normalMap={tex.normalMap}
+          normalScale={[0.25, 0.25]}
           roughness={0.55}
           clearcoat={0.35}
           clearcoatRoughness={0.35}
@@ -63,10 +65,11 @@ export function Desk() {
 /* Alfombrilla de fieltro con borde cosido */
 export function DeskMat() {
   const felt = useMemo(() => noise({ size: 256, base: '#1d2026', spread: 22, seed: 11, repeat: [6, 3] }), [])
+  const feltN = useMemo(() => normalFrom(felt.image, { strength: 5, repeat: [6, 3], size: 256 }), [felt])
   return (
     <group position={[0.05, DESK_Y, 0.07]}>
       <RoundedBox args={[0.9, 0.003, 0.34]} radius={0.0015} smoothness={2} position={[0, 0.0015, 0]} receiveShadow>
-        <meshStandardMaterial map={felt} roughness={1} />
+        <meshStandardMaterial map={felt} normalMap={feltN} normalScale={[0.6, 0.6]} roughness={1} />
       </RoundedBox>
       <RoundedBox args={[0.904, 0.0028, 0.344]} radius={0.0014} smoothness={2} position={[0, 0.0013, 0]}>
         <meshStandardMaterial color="#2b2f37" roughness={0.9} />
@@ -153,7 +156,7 @@ export function Mouse() {
     <group position={[0.33, DESK_Y + 0.003, 0.09]} rotation={[0, -0.12, 0]}>
       <mesh scale={[0.03, 0.017, 0.062]} position={[0, 0, 0.004]} rotation={[-0.08, 0, 0]} castShadow>
         <sphereGeometry args={[1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshPhysicalMaterial color="#202329" roughness={0.5} clearcoat={0.5} clearcoatRoughness={0.35} />
+        <meshPhysicalMaterial color="#16181c" roughness={0.62} clearcoat={0.2} clearcoatRoughness={0.5} />
       </mesh>
       <mesh position={[0, 0.0125, -0.03]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.0042, 0.0042, 0.0032, 20]} />
@@ -263,10 +266,11 @@ export function Phone() {
 /* Altavoces de estudio */
 export function Speaker({ x }) {
   const fabric = useMemo(() => noise({ size: 128, base: '#16181d', spread: 14, seed: 19, repeat: [2, 3] }), [])
+  const fabricN = useMemo(() => normalFrom(fabric.image, { strength: 6, repeat: [2, 3], size: 128 }), [fabric])
   return (
     <group position={[x, DESK_Y, -0.33]} rotation={[0, x > 0 ? -0.22 : 0.22, 0]}>
       <RoundedBox args={[0.12, 0.2, 0.14]} radius={0.008} smoothness={3} position={[0, 0.1, 0]} castShadow>
-        <meshStandardMaterial map={fabric} roughness={0.9} />
+        <meshStandardMaterial map={fabric} normalMap={fabricN} roughness={0.9} />
       </RoundedBox>
       <group position={[0, 0.075, 0.0705]} rotation={[Math.PI / 2, 0, 0]}>
         <mesh>
@@ -443,6 +447,57 @@ export function WallDecor() {
           <meshStandardMaterial map={art} roughness={0.8} />
         </mesh>
       </group>
+    </group>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Cables: espiral del teclado y alimentación del monitor              */
+/* ------------------------------------------------------------------ */
+export function Cables() {
+  const { keyboard, coil, power } = useMemo(() => {
+    const y = DESK_Y + 0.004
+    const keyboard = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.07, y + 0.008, 0.012),
+      new THREE.Vector3(-0.08, y, -0.03),
+      new THREE.Vector3(-0.15, y, -0.12),
+      new THREE.Vector3(-0.2, y, -0.2),
+    ])
+    // tramo en espiral (cable "coiled" de teclado mecánico)
+    const pts = []
+    const a = new THREE.Vector3(-0.2, y + 0.006, -0.2)
+    const b = new THREE.Vector3(-0.12, y + 0.006, -0.33)
+    for (let i = 0; i <= 260; i++) {
+      const t = i / 260
+      const p = a.clone().lerp(b, t)
+      const ang = t * Math.PI * 2 * 22
+      pts.push(new THREE.Vector3(p.x + Math.cos(ang) * 0.0055, p.y + Math.sin(ang) * 0.0055, p.z))
+    }
+    const coil = new THREE.CatmullRomCurve3(pts)
+    const power = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.02, y + 0.004, -0.36),
+      new THREE.Vector3(0.05, y, -0.45),
+      new THREE.Vector3(0.08, y - 0.01, -0.5),
+      new THREE.Vector3(0.1, y - 0.2, -0.53),
+      new THREE.Vector3(0.12, 0.1, -0.56),
+    ])
+    return { keyboard, coil, power }
+  }, [])
+  const mat = <meshStandardMaterial color="#e9e5dc" roughness={0.6} />
+  return (
+    <group>
+      <mesh castShadow>
+        <tubeGeometry args={[keyboard, 40, 0.0022, 8]} />
+        {mat}
+      </mesh>
+      <mesh castShadow>
+        <tubeGeometry args={[coil, 900, 0.0016, 6]} />
+        {mat}
+      </mesh>
+      <mesh>
+        <tubeGeometry args={[power, 40, 0.0028, 8]} />
+        <meshStandardMaterial color="#0d0e11" roughness={0.5} />
+      </mesh>
     </group>
   )
 }
