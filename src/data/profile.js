@@ -1,5 +1,13 @@
 import quotidiaImg from '../assets/projects/quotidia.webp'
 import riftImg from '../assets/projects/rift-shooter.webp'
+// Logos: Devicon (MIT) · SQL: icono propio
+import javaLogo from '../assets/logos/java.svg'
+import pythonLogo from '../assets/logos/python.svg'
+import sqlLogo from '../assets/logos/sql.svg'
+import kotlinLogo from '../assets/logos/kotlin.svg'
+import swiftLogo from '../assets/logos/swift.svg'
+import phpLogo from '../assets/logos/php.svg'
+import csharpLogo from '../assets/logos/csharp.svg'
 
 // Todo el contenido del CV vive aquí: cambia textos, fechas o enlaces sin tocar los componentes.
 
@@ -29,96 +37,14 @@ export const about = [
 ]
 
 // Lenguajes de programación. status: 'uso' (ya lo uso con soltura) | 'aprendiendo' (este curso)
-// Cada uno se muestra como un archivo en el editor de la sección Habilidades.
 export const codeLanguages = [
-  {
-    name: 'Java',
-    file: 'Hola.java',
-    ext: 'JV',
-    status: 'uso',
-    color: '#f97316',
-    text: 'Programación orientada a objetos, APIs REST con Spring Boot y tests con JUnit y Mockito.',
-    code: `public class Hola {
-  public static void main(String[] args) {
-    Scanner scanner = new Scanner(System.in);
-    String nombre = scanner.nextLine();
-    System.out.println("Hola, " + nombre);
-  }
-}`,
-  },
-  {
-    name: 'Python',
-    file: 'oleada.py',
-    ext: 'PY',
-    status: 'uso',
-    color: '#facc15',
-    text: 'Scripts y herramientas propias, un videojuego con Pygame y la exportación de modelos 3D con Blender.',
-    code: `def puntuacion(enemigos):
-    return sum(e.puntos for e in enemigos if e.derrotado)
-
-# muestra la puntuación de la ronda
-print(f"Puntos: {puntuacion(oleada)}")`,
-  },
-  {
-    name: 'SQL',
-    file: 'consulta.sql',
-    ext: 'SQL',
-    status: 'uso',
-    color: '#38bdf8',
-    text: 'Diseño de bases de datos relacionales y consultas. También he trabajado con MongoDB.',
-    code: `SELECT a.nombre, COUNT(m.id) AS modulos
-FROM alumnos a
-JOIN matriculas m ON m.alumno_id = a.id
-GROUP BY a.nombre
-ORDER BY modulos DESC;`,
-  },
-  {
-    name: 'Kotlin',
-    file: 'Saludo.kt',
-    ext: 'KT',
-    status: 'aprendiendo',
-    color: '#a78bfa',
-    text: 'Apps Android con Jetpack Compose en Desarrollo de interfaces.',
-    code: `@Composable
-fun Saludo(nombre: String) {
-    Text(text = "Hola, $nombre!")
-}`,
-  },
-  {
-    name: 'Swift',
-    file: 'ContentView.swift',
-    ext: 'SW',
-    status: 'aprendiendo',
-    color: '#fb7185',
-    text: 'Primeros pasos en desarrollo para iOS con SwiftUI.',
-    code: `struct ContentView: View {
-    var body: some View {
-        Text("Hola, mundo")
-    }
-}`,
-  },
-  {
-    name: 'PHP',
-    file: 'index.php',
-    ext: 'PHP',
-    status: 'aprendiendo',
-    color: '#818cf8',
-    text: 'Desarrollo web en el servidor.',
-    code: `<?php
-$nombre = $_GET['nombre'] ?? 'mundo';
-echo "Hola, " . htmlspecialchars($nombre);`,
-  },
-  {
-    name: 'C#',
-    file: 'Program.cs',
-    ext: 'C#',
-    status: 'aprendiendo',
-    color: '#4ade80',
-    text: 'Aplicaciones de escritorio y consola con .NET.',
-    code: `var tareas = new List<string> { "DAM", "Portfolio" };
-foreach (var t in tareas)
-    Console.WriteLine($"- {t}");`,
-  },
+  { name: 'Java', logo: javaLogo, status: 'uso', color: '#f97316', text: 'POO, APIs REST con Spring Boot y tests con JUnit.' },
+  { name: 'Python', logo: pythonLogo, status: 'uso', color: '#3b82f6', text: 'Scripts, un juego con Pygame y herramientas para Blender.' },
+  { name: 'SQL', logo: sqlLogo, status: 'uso', color: '#0ea5e9', text: 'Bases de datos relacionales y consultas. También MongoDB.' },
+  { name: 'Kotlin', logo: kotlinLogo, status: 'aprendiendo', color: '#8b5cf6', text: 'Android con Jetpack Compose' },
+  { name: 'Swift', logo: swiftLogo, status: 'aprendiendo', color: '#f05138', text: 'Apps para iOS' },
+  { name: 'PHP', logo: phpLogo, status: 'aprendiendo', color: '#6366f1', text: 'Web en el servidor' },
+  { name: 'C#', logo: csharpLogo, status: 'aprendiendo', color: '#9b4f96', text: 'Aplicaciones con .NET' },
 ]
 
 // Herramientas y tecnologías con las que he trabajado
@@ -127,11 +53,11 @@ export const tools = [
   'JUnit', 'Mockito', 'Supabase', 'Vercel', 'PWA', 'Trello', 'VS Code',
 ]
 
-// Idiomas con su nivel en el Marco Común Europeo (A1 → C2)
+// Idiomas
 export const languages = [
-  { name: 'Castellano', native: 'Español', level: 'Nativo', cefr: 6, note: 'Lengua materna' },
-  { name: 'Català', native: 'Catalán', level: 'Nativo', cefr: 6, note: 'Lengua materna · estudios en catalán' },
-  { name: 'English', native: 'Inglés', level: 'B1', cefr: 3, note: 'Intermedio' },
+  { code: 'ES', name: 'Castellano', level: 'Nativo' },
+  { code: 'CA', name: 'Català', level: 'Nativo' },
+  { code: 'EN', name: 'English', level: 'B1 · Intermedio' },
 ]
 
 export const studies = [

@@ -46,3 +46,8 @@ npm install -D tailwindcss @tailwindcss/vite
 
 **Móvil / tablet / sin WebGL / "reducir movimiento":** `useExperienceMode` salta el 3D; se muestra la cabecera 2D con una
 acreditación y three.js ni siquiera se descarga.
+
+## Créditos
+
+- Logos de lenguajes: [Devicon](https://devicon.dev) (MIT).
+- Entorno de iluminación: HDRI «lebombo» de Poly Haven (CC0).
