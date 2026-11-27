@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { PerformanceMonitor } from '@react-three/drei'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import DeskScene from './DeskScene'
 import HeroContent from '../hero/HeroContent'
+import { heroExitTween } from '../hero/heroExit'
 import { CAMERA, PHASES } from './config'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -18,9 +20,12 @@ export default function Intro3D() {
   const canvasWrap = useRef()
   const overlay = useRef()
   const htmlLayer = useRef()
+  const exitLayer = useRef()
   const progress = useRef({ p: 0 })
   const passed = useRef(false)
   const [frozen, setFrozen] = useState(false)
+  // Resolución adaptativa: baja sola si el equipo no llega a 60 fps
+  const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, 1.4))
 
   useGSAP(
     () => {
@@ -31,13 +36,15 @@ export default function Intro3D() {
           start: 'top top',
           end: '+=260%',
           pin: true,
-          scrub: 1,
+          scrub: 0.6, // Lenis ya suaviza la rueda: menos retardo y sin efecto «goma»
           anticipatePin: 1,
           refreshPriority: 1, // se calcula antes que los triggers del CV, que dependen de su altura
           // Si se salta de golpe más allá del tramo (menú, recarga a mitad de página),
           // se congela ya sin esperar a que termine el suavizado del scrub
-          onLeave: () => {
+          onLeave: (self) => {
             passed.current = true
+            // termina al instante el suavizado pendiente para que no se quede a medias
+            self.getTween()?.progress(1)
             gsap.set(overlay.current, { autoAlpha: 1 })
             setFrozen(true)
           },
@@ -59,6 +66,8 @@ export default function Intro3D() {
           PHASES.overlayStart,
         )
 
+      heroExitTween(exitLayer.current)
+
       // El tramo fijado añade altura a la página: recalcula el resto de triggers
       ScrollTrigger.sort()
       ScrollTrigger.refresh()
@@ -73,10 +82,11 @@ export default function Intro3D() {
           frameloop={frozen ? 'never' : 'always'}
           shadows
           flat // el tono (AgX) lo aplica el postprocesado
-          dpr={[1, 1.5]}
+          dpr={dpr}
           camera={{ fov: CAMERA.fov, position: CAMERA.start.position, near: 0.05, far: 30 }}
-          gl={{ antialias: true, powerPreference: 'high-performance' }}
+          gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
         >
+          <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.4)} flipflops={3} onFallback={() => setDpr(1)} />
           <DeskScene progress={progress} htmlPortal={htmlLayer} />
         </Canvas>
         {/* Capa donde drei coloca el HTML del monitor (encima del canvas) */}
@@ -85,7 +95,9 @@ export default function Intro3D() {
 
       {/* Escena 3: la cabecera ya en 2D, a pantalla completa y nítida */}
       <div ref={overlay} className="invisible absolute inset-0 z-10 opacity-0">
-        <HeroContent variant="full" interactive={frozen} />
+        <div ref={exitLayer} className="h-full w-full origin-top">
+          <HeroContent variant="full" interactive={frozen} />
+        </div>
       </div>
     </section>
   )

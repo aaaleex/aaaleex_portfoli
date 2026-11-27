@@ -50,6 +50,17 @@ html {
   scroll-behavior: smooth;
   background: var(--color-night);
 }
+/* Lenis controla el scroll: desactiva el suavizado nativo para que no se sumen */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
 body {
   @apply font-sans antialiased text-text;
   background: var(--color-night);
@@ -269,6 +280,7 @@ section[id] {
   z-index: 1;
 }
 .badge-swing {
+  will-change: transform;
   position: absolute;
   left: 50%;
   top: -4cqh;

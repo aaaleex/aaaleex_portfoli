@@ -3,7 +3,9 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { useExperienceMode } from './hooks/useExperienceMode'
+import { useSmoothScroll } from './hooks/useSmoothScroll'
 import HeroContent from './components/hero/HeroContent'
+import { heroExitTween } from './components/hero/heroExit'
 import StickyNav from './components/layout/StickyNav'
 import About from './components/cv/About'
 import Timeline from './components/cv/Timeline'
@@ -17,12 +19,36 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const Intro3D = lazy(() => import('./components/intro/Intro3D'))
 
 function Hero2D() {
-  return <HeroContent variant="stacked" />
+  const ref = useRef()
+  useGSAP(() => heroExitTween(ref.current), { scope: ref })
+  return (
+    <div ref={ref} className="origin-top">
+      <HeroContent variant="stacked" />
+    </div>
+  )
 }
 
 export default function App() {
   const mode = useExperienceMode()
   const main = useRef()
+  useSmoothScroll()
+
+  // Transición cabecera oscura → CV claro: la hoja blanca sube y se ensancha hasta ocupar
+  // toda la pantalla (la cabecera se aparta con heroExitTween, en cada versión de la cabecera).
+  useGSAP(
+    () => {
+      gsap.fromTo(
+        '#cv',
+        { clipPath: 'inset(0% 4% 0% 4% round 48px 48px 0px 0px)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',
+          ease: 'none',
+          scrollTrigger: { trigger: '#cv', start: 'top bottom', end: 'top 15%', scrub: true },
+        },
+      )
+    },
+    { scope: main },
+  )
 
   // Microanimaciones de aparición para todo lo marcado con data-reveal.
   // IntersectionObserver no depende de las medidas del tramo fijado, así que funciona
@@ -76,7 +102,7 @@ export default function App() {
 
       {/* Transición de la cabecera oscura al cuerpo editorial claro */}
       <div className="bg-ink">
-        <main id="cv" className="relative rounded-t-[2rem] bg-paper shadow-[0_-30px_60px_-20px_rgba(0,0,0,0.6)] md:rounded-t-[3rem]">
+        <main id="cv" className="relative z-10 bg-paper will-change-[clip-path]">
           <div className="mx-auto max-w-6xl px-6 pb-24 pt-20 md:px-10 md:pt-28">
             <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
               <div className="lg:col-span-6">

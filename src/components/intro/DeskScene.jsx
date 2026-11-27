@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { AccumulativeShadows, Environment, Lightformer, RandomizedLight, Sparkles } from '@react-three/drei'
-import { Bloom, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { Bloom, EffectComposer, N8AO, Noise, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import CameraRig from './CameraRig'
 import Monitor from './Monitor'
@@ -128,8 +128,9 @@ export default function DeskScene({ progress, htmlPortal }) {
 
       <CameraRig progress={progress} />
 
-      <EffectComposer multisampling={4} enableNormalPass={false}>
-        <N8AO halfRes aoRadius={0.12} distanceFalloff={0.6} intensity={2.2} color="#000000" />
+      <EffectComposer multisampling={0} enableNormalPass={false}>
+        <N8AO halfRes quality="performance" aoRadius={0.12} distanceFalloff={0.6} intensity={2.2} color="#000000" />
+        <SMAA />
         <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={0.7} />
         <Noise opacity={0.025} />
         <Vignette offset={0.25} darkness={0.7} />

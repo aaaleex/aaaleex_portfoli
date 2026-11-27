@@ -35,7 +35,9 @@ export default function Badge({ interactive = true }) {
 
     const idle = (t) => (reduce ? 0 : 2.4 * Math.sin(t * 1.05) + 0.7 * Math.sin(t * 2.3 + 1))
 
+    let alive = true
     const tick = (now) => {
+      if (!alive || !swing.current || !card.current) return
       const dt = Math.min((now - last) / 1000, 0.05)
       last = now
       const t = now / 1000
@@ -57,6 +59,7 @@ export default function Badge({ interactive = true }) {
     }
 
     const io = new IntersectionObserver(([e]) => {
+      if (!alive) return
       visible = e.isIntersecting
       cancelAnimationFrame(raf)
       if (visible) {
@@ -99,6 +102,7 @@ export default function Badge({ interactive = true }) {
     el.addEventListener('pointercancel', up)
 
     return () => {
+      alive = false
       cancelAnimationFrame(raf)
       io.disconnect()
       el.removeEventListener('pointerdown', down)
