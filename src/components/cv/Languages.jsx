@@ -1,6 +1,6 @@
 import { languages } from '../../data/profile'
 
-/** Idiomas: tres tarjetas sencillas con el código del idioma y el nivel. */
+/** Idiomas: tres tarjetas sencillas con la bandera del idioma y el nivel. */
 export default function Languages() {
   return (
     <div data-reveal>
@@ -10,7 +10,9 @@ export default function Languages() {
           const native = l.level === 'Nativo'
           return (
             <div key={l.code} className={`idioma ${native ? '' : 'idioma--learning'}`}>
-              <span className="idioma__code">{l.code}</span>
+              <span className="idioma__flag">
+                <img src={l.flag} alt={`Bandera de ${l.country}`} draggable="false" />
+              </span>
               <p className="mt-4 font-semibold text-text">{l.name}</p>
               <p className="text-sm text-muted">{l.level}</p>
             </div>

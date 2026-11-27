@@ -8,6 +8,9 @@ import kotlinLogo from '../assets/logos/kotlin.svg'
 import swiftLogo from '../assets/logos/swift.svg'
 import phpLogo from '../assets/logos/php.svg'
 import csharpLogo from '../assets/logos/csharp.svg'
+import flagES from '../assets/flags/es.svg'
+import flagCA from '../assets/flags/ca.svg'
+import flagGB from '../assets/flags/gb.svg'
 
 // Todo el contenido del CV vive aquí: cambia textos, fechas o enlaces sin tocar los componentes.
 
@@ -26,9 +29,9 @@ export const profile = {
 
 export const nav = [
   { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'estudios', label: 'Estudios' },
   { id: 'habilidades', label: 'Habilidades' },
   { id: 'proyectos', label: 'Proyectos' },
+  { id: 'contacto', label: 'Contacto' },
 ]
 
 export const about = [
@@ -55,9 +58,9 @@ export const tools = [
 
 // Idiomas
 export const languages = [
-  { code: 'ES', name: 'Castellano', level: 'Nativo' },
-  { code: 'CA', name: 'Català', level: 'Nativo' },
-  { code: 'EN', name: 'English', level: 'B1 · Intermedio' },
+  { code: 'ES', flag: flagES, country: 'España', name: 'Castellano', level: 'Nativo' },
+  { code: 'CA', flag: flagCA, country: 'Cataluña', name: 'Català', level: 'Nativo' },
+  { code: 'EN', flag: flagGB, country: 'Reino Unido', name: 'English', level: 'B1 · Intermedio' },
 ]
 
 export const studies = [
