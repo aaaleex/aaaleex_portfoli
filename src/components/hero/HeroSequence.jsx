@@ -7,7 +7,7 @@ import { heroExitTween } from './heroExit'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-const FRAME_COUNT = 151
+const FRAME_COUNT = 150
 const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero/frame_${String(i + 1).padStart(4, '0')}.webp`
 
 // Último tramo del scroll (75 % → 100 %): el canvas hace un zoom suave y se funde mientras
@@ -15,7 +15,7 @@ const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero/frame_${String(i
 const FADE_START = 0.75
 
 /**
- * Hero cinematográfico "estilo Apple": 151 fotogramas dibujados en un <canvas> fijado (pin)
+ * Hero cinematográfico "estilo Apple": 150 fotogramas (render de Blender) dibujados en un <canvas> fijado (pin)
  * y controlados por el scroll. Al bajar avanza la secuencia; al subir rebobina.
  *
  * - layered = true (pantallas anchas): la cabecera real (nombre, acreditación…) está debajo del
@@ -132,7 +132,7 @@ export default function HeroSequence({ layered }) {
       tl.fromTo(
         canvas.current,
         { scale: 1, autoAlpha: 1 },
-        { scale: 1.15, autoAlpha: 0, duration: 1 - FADE_START, ease: 'sine.inOut' },
+        { scale: 1.08, autoAlpha: 0, duration: 1 - FADE_START, ease: 'sine.inOut' },
         FADE_START,
       )
 
