@@ -8,8 +8,9 @@ import { heroExitTween } from './heroExit'
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const FRAME_COUNT = 150
-// hero-lit: los mismos fotogramas de hero/ con las sombras levantadas (más luz en el escritorio)
-const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero-lit/frame_${String(i + 1).padStart(4, '0')}.webp`
+// hero-v2: fotogramas de hero/ limpiados (sin rótulo, sin bloques de compresión, más luz)
+// y con la pantalla encendida mostrando la web, que al final del zoom cuadra con el héroe real
+const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero-v2/frame_${String(i + 1).padStart(4, '0')}.webp`
 
 // Último tramo del scroll (75 % → 100 %): el canvas hace un zoom suave y se funde mientras
 // aparece desde detrás el primer bloque del contenido (nombre, titular y presentación)
