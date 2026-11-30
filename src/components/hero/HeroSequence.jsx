@@ -8,7 +8,8 @@ import { heroExitTween } from './heroExit'
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const FRAME_COUNT = 150
-const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero/frame_${String(i + 1).padStart(4, '0')}.webp`
+// hero-lit: los mismos fotogramas de hero/ con las sombras levantadas (más luz en el escritorio)
+const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero-lit/frame_${String(i + 1).padStart(4, '0')}.webp`
 
 // Último tramo del scroll (75 % → 100 %): el canvas hace un zoom suave y se funde mientras
 // aparece desde detrás el primer bloque del contenido (nombre, titular y presentación)
@@ -29,6 +30,8 @@ export default function HeroSequence({ layered }) {
   const exitLayer = useRef()
   const enterLayer = useRef()
   const hint = useRef()
+  const stage = useRef()
+  const intro = useRef()
   const images = useRef([])
   const state = useRef({ frame: 0, drawn: -1 })
   const [loaded, setLoaded] = useState(0)
@@ -127,10 +130,12 @@ export default function HeroSequence({ layered }) {
       })
       // El indicador de scroll desaparece nada más empezar a bajar
       tl.to(hint.current, { autoAlpha: 0, y: 12, duration: 0.03, ease: 'power1.out' }, 0)
+      // La presentación del primer fotograma se aparta suavemente al empezar
+      tl.to(intro.current, { autoAlpha: 0, y: -28, duration: 0.07, ease: 'power1.in' }, 0)
 
       // Zoom suave del canvas + fundido progresivo (sin corte seco)
       tl.fromTo(
-        canvas.current,
+        stage.current,
         { scale: 1, autoAlpha: 1 },
         { scale: 1.08, autoAlpha: 0, duration: 1 - FADE_START, ease: 'sine.inOut' },
         FADE_START,
@@ -167,12 +172,29 @@ export default function HeroSequence({ layered }) {
         </div>
       )}
 
-      <canvas
-        ref={canvas}
-        className="absolute inset-0 z-10 h-full w-full will-change-transform"
-        aria-label="Escritorio de noche: la cámara se acerca a la pantalla del monitor"
-        role="img"
-      />
+      {/* Escena del vídeo: fondo oscuro propio + canvas; se amplía y se funde junta al final */}
+      <div ref={stage} className="absolute inset-0 z-10 bg-video will-change-transform">
+        <canvas
+          ref={canvas}
+          className="absolute inset-0 h-full w-full"
+          aria-label="Escritorio de noche: la cámara se acerca a la pantalla del monitor"
+          role="img"
+        />
+      </div>
+
+      {/* Presentación sobre el primer fotograma: texto real (nítido) con un velo para que se lea bien */}
+      <div ref={intro} className="pointer-events-none absolute inset-0 z-20">
+        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_0%_100%,rgba(10,10,12,0.78),rgba(10,10,12,0.35)_45%,transparent_70%)]" />
+        <div className="absolute bottom-32 left-0 max-w-5xl px-6 sm:bottom-36 md:px-12 lg:px-16">
+          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-accent-soft sm:text-xs">Portafolio · 2026</p>
+          <p className="mt-4 text-[clamp(3rem,9vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-white [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]">
+            Àlex Angulo
+          </p>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
+            Desarrollador de Aplicaciones Multiplataforma
+          </p>
+        </div>
+      </div>
 
       {/* Invitación a hacer scroll sobre el primer fotograma */}
       <div
@@ -190,10 +212,10 @@ export default function HeroSequence({ layered }) {
         }`}
         aria-hidden={loaded >= FRAME_COUNT}
       >
-        <div className="h-px w-32 overflow-hidden rounded-full bg-white/10">
+        <div className="h-px w-32 overflow-hidden rounded-full bg-white/15">
           <div className="h-full bg-accent transition-[width] duration-300" style={{ width: `${progress}%` }} />
         </div>
-        <span className="font-mono text-[11px] tracking-widest text-muted">CARGANDO {progress}%</span>
+        <span className="font-mono text-[11px] tracking-widest text-white/60">CARGANDO {progress}%</span>
       </div>
     </section>
   )

@@ -10,7 +10,7 @@ function ToolStrip() {
         <div className="strip__track">
           {row.map((t, i) => (
             <span key={`${t.name}-${i}`} className="strip__item" aria-hidden={i >= tools.length}>
-              {t.logo ? <img src={t.logo} alt="" draggable="false" className={t.mono ? 'is-mono' : undefined} /> : <span className="strip__dot" />}
+              {t.logo ? <img src={t.logo} alt="" draggable="false" /> : <span className="strip__dot" />}
               {t.name}
             </span>
           ))}

@@ -81,10 +81,8 @@ export default function App() {
       <div className="bg-night">
         <main id="cv" className="relative z-10 bg-night">
           <div className="mx-auto max-w-6xl px-6 pb-24 pt-20 md:px-10 md:pt-28">
-            {/* Lo primero: los proyectos */}
-            <Projects />
-
-            <div className="mt-32 grid gap-16 border-t border-line pt-24 lg:grid-cols-12 lg:gap-20">
+            {/* Presentación arriba del todo */}
+            <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
               <div className="lg:col-span-6">
                 <About />
               </div>
@@ -94,6 +92,11 @@ export default function App() {
                   <Languages />
                 </div>
               </div>
+            </div>
+
+            {/* Proyectos: lo principal del portafolio */}
+            <div className="mt-28 border-t border-line pt-24">
+              <Projects />
             </div>
             <div className="mt-24">
               <Skills />

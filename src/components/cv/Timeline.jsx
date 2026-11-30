@@ -38,7 +38,7 @@ function Track({ id, index, label, items }) {
         <span className="tl-fill absolute left-0 top-2 bottom-2 w-px origin-top bg-accent" aria-hidden="true" />
         {items.map((item) => (
           <li key={item.title} className="tl-item relative pb-10 pl-9 last:pb-0">
-            <span className="tl-node absolute -left-[7px] top-1.5 h-[15px] w-[15px] rounded-full border-2 border-white/20 bg-night" />
+            <span className="tl-node absolute -left-[7px] top-1.5 h-[15px] w-[15px] rounded-full border-2 border-line-strong bg-night" />
             <div className="tl-content">
               <p className="font-mono text-xs uppercase tracking-wider text-accent">{item.period}</p>
               <h3 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-text">{item.title}</h3>
@@ -53,5 +53,5 @@ function Track({ id, index, label, items }) {
 }
 
 export default function Timeline() {
-  return <Track id="estudios" index="03" label="Estudios" items={studies} />
+  return <Track id="estudios" index="02" label="Estudios" items={studies} />
 }

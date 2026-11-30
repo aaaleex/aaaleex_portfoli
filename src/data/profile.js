@@ -30,8 +30,8 @@ export const profile = {
 }
 
 export const nav = [
-  { id: 'proyectos', label: 'Proyectos' },
   { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'proyectos', label: 'Proyectos' },
   { id: 'habilidades', label: 'Habilidades' },
   { id: 'contacto', label: 'Contacto' },
 ]

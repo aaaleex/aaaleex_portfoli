@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="grid items-end gap-10 md:grid-cols-[1.4fr_1fr]">
           <div data-reveal>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Contacto</p>
-            <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+            <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
               ¿Buscas a alguien con ganas de aprender y construir?
             </h2>
             <a
@@ -32,7 +32,7 @@ export default function Footer() {
                   href={href}
                   target={href.startsWith('mailto') ? undefined : '_blank'}
                   rel="noreferrer"
-                  className="group flex items-center gap-3 rounded-xl border border-line px-4 py-3 transition-colors hover:border-accent/50 hover:text-white"
+                  className="group flex items-center gap-3 rounded-xl border border-line px-4 py-3 transition-colors hover:border-accent/60 hover:bg-card hover:text-text"
                 >
                   <I className="h-5 w-5 text-accent" />
                   <span className="flex-1 truncate">{label}</span>
