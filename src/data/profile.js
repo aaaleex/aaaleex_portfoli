@@ -127,7 +127,7 @@ export const projects = [
     text: 'Asistente para Windows que controlas desde el móvil: le escribes «abre Spotify en la pantalla 2» o «modo estudio» y el PC lo hace. La app y el PC se comunican a través de Supabase.',
     stack: ['Python', 'JavaScript', 'PWA', 'Supabase', 'Ollama'],
     image: jarvisImg,
-    demo: null,
+    demo: 'https://jarvis-control-ten.vercel.app',
     github: null, // repositorio privado
   },
   {
