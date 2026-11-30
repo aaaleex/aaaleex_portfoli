@@ -350,12 +350,30 @@ section[id] {
   margin-left: -2.2cqh;
   transform-origin: 50% 100%;
   overflow: hidden;
-  border-radius: 0.3cqh;
-  background: linear-gradient(90deg, #15181d, #262a31 50%, #15181d);
-  box-shadow: inset 0 0 0 0.15cqh rgba(255, 255, 255, 0.05), 0 1cqh 2cqh rgba(0, 0, 0, 0.4);
+  border-radius: 0.2cqh;
+  /* nailon tejido: trama fina + brillo suave en el centro + costuras en los bordes */
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 0.12cqh, transparent 0.12cqh 0.36cqh),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 0.1cqh, transparent 0.1cqh 0.3cqh),
+    linear-gradient(90deg, #121418, #22262c 45%, #2a2e35 55%, #121418);
+  box-shadow:
+    inset 0.35cqh 0 0 -0.2cqh rgba(255, 255, 255, 0.08),
+    inset -0.35cqh 0 0 -0.2cqh rgba(255, 255, 255, 0.08),
+    0.4cqh 0.8cqh 1.4cqh rgba(20, 16, 12, 0.22);
 }
+.badge-strap::before,
+.badge-strap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 0.1cqh dashed rgba(255, 255, 255, 0.14);
+}
+.badge-strap::before { left: 0.45cqh; }
+.badge-strap::after { right: 0.45cqh; }
 .badge-strap--front { transform: rotate(-8deg) translateX(-0.4cqh); }
-.badge-strap--back { transform: rotate(8deg) translateX(0.4cqh); filter: brightness(0.7); }
+.badge-strap--back { transform: rotate(8deg) translateX(0.4cqh); filter: brightness(0.62); }
 .badge-strap span {
   position: absolute;
   left: 50%;
@@ -367,7 +385,9 @@ section[id] {
   font-weight: 600;
   font-size: 1.8cqh;
   letter-spacing: 0.25em;
-  color: #8b93a1;
+  /* serigrafía: algo gastada y absorbida por el tejido */
+  color: rgba(196, 202, 212, 0.62);
+  text-shadow: 0 0 0.1cqh rgba(0, 0, 0, 0.6);
 }
 .badge-clip {
   position: absolute;
@@ -376,7 +396,7 @@ section[id] {
   width: 4.6cqh;
   height: 8cqh;
   transform: translateX(-50%);
-  filter: drop-shadow(0 0.4cqh 0.6cqh rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0.2cqh 0.35cqh 0.4cqh rgba(20, 16, 12, 0.35));
 }
 .badge-card {
   position: absolute;
@@ -391,11 +411,19 @@ section[id] {
 .badge-holder {
   position: relative;
   padding: 4.4cqh 1.3cqh 1.3cqh;
-  border-radius: 2.2cqh;
-  /* funda de plástico translúcido */
-  background: linear-gradient(160deg, rgba(255, 252, 245, 0.34), rgba(255, 252, 245, 0.12) 55%, rgba(255, 252, 245, 0.22));
-  border: 0.15cqh solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 5cqh 9cqh rgba(0, 0, 0, 0.6), 0 0 7cqh rgba(255, 106, 43, 0.1), inset 0 0.2cqh 0 rgba(255, 255, 255, 0.35);
+  border-radius: 1.8cqh;
+  /* funda de PVC transparente: canto con algo de grosor, ligeramente lechoso */
+  background:
+    linear-gradient(175deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18) 18%, rgba(240, 238, 232, 0.12) 70%, rgba(255, 255, 255, 0.3)),
+    rgba(232, 230, 224, 0.28);
+  border: 0.12cqh solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 0 0 0.35cqh rgba(255, 255, 255, 0.22),
+    inset 0 -0.3cqh 0.6cqh rgba(0, 0, 0, 0.06),
+    0 0.25cqh 0.5cqh rgba(20, 16, 12, 0.16),
+    0 1.6cqh 3cqh -0.6cqh rgba(20, 16, 12, 0.22),
+    0 5cqh 8cqh -2cqh rgba(20, 16, 12, 0.28);
+  backdrop-filter: blur(0.15cqh);
   overflow: hidden;
 }
 .badge-slot {
@@ -406,8 +434,9 @@ section[id] {
   height: 1.4cqh;
   transform: translateX(-50%);
   border-radius: 1cqh;
-  background: #0a0a0c;
-  box-shadow: inset 0 0.2cqh 0.3cqh rgba(0, 0, 0, 0.7);
+  /* ranura troquelada: se ve el fondo a través */
+  background: rgba(243, 243, 240, 0.9);
+  box-shadow: inset 0 0.15cqh 0.25cqh rgba(0, 0, 0, 0.28), 0 0.1cqh 0 rgba(255, 255, 255, 0.8);
 }
 .badge-hole {
   position: absolute;
@@ -415,7 +444,8 @@ section[id] {
   width: 1.1cqh;
   height: 1.1cqh;
   border-radius: 999px;
-  background: rgba(10, 10, 12, 0.55);
+  background: rgba(243, 243, 240, 0.9);
+  box-shadow: inset 0 0.12cqh 0.2cqh rgba(0, 0, 0, 0.3);
 }
 .badge-hole--l { left: 4cqh; }
 .badge-hole--r { right: 4cqh; }
@@ -425,9 +455,21 @@ section[id] {
   overflow: hidden;
   color: #f4f1ec;
   background:
-    radial-gradient(90% 60% at 100% 0%, rgba(255, 106, 43, 0.16), transparent 60%),
-    linear-gradient(165deg, #1d1b18, #0f0e0c);
-  box-shadow: inset 0 0 0 0.12cqh rgba(255, 244, 230, 0.07), 0 0.3cqh 0.8cqh rgba(0, 0, 0, 0.35);
+    radial-gradient(120% 70% at 100% 0%, rgba(255, 106, 43, 0.07), transparent 60%),
+    linear-gradient(170deg, #1f1d1a, #151412 60%, #121110);
+  box-shadow: inset 0 0.1cqh 0 rgba(255, 255, 255, 0.09), inset 0 0 0 0.1cqh rgba(255, 244, 230, 0.06), 0 0.2cqh 0.5cqh rgba(0, 0, 0, 0.25);
+}
+/* grano de impresión mate: rompe el color plano «de pantalla» */
+.badge-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 14cqh;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
 }
 .badge-head {
   display: flex;
@@ -467,7 +509,7 @@ section[id] {
   border-radius: 1.3cqh;
   overflow: hidden;
   border: 0.3cqh solid rgba(255, 244, 230, 0.14);
-  box-shadow: 0 0.8cqh 1.6cqh rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0.3cqh 0.6cqh rgba(0, 0, 0, 0.35);
   background: #e7e5e4;
 }
 .badge-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
@@ -549,8 +591,10 @@ section[id] {
   width: 6.2cqh;
   height: 4.8cqh;
   border-radius: 0.8cqh;
-  background: linear-gradient(135deg, #f8e3a3, #d4a53c 45%, #f5d77f 60%, #b8862b);
-  box-shadow: inset 0 0 0 0.15cqh rgba(120, 80, 20, 0.45);
+  background:
+    radial-gradient(60% 50% at 30% 25%, rgba(255, 255, 255, 0.45), transparent 70%),
+    linear-gradient(135deg, #e9cf86, #c79a3a 45%, #e3c46f 62%, #a97a26);
+  box-shadow: inset 0 0 0 0.15cqh rgba(110, 72, 16, 0.5), inset 0 0.15cqh 0.2cqh rgba(255, 255, 255, 0.35), 0 0.1cqh 0.15cqh rgba(0, 0, 0, 0.4);
 }
 .badge-chip i {
   position: absolute;
@@ -565,16 +609,19 @@ section[id] {
 /* banda holográfica inferior */
 .badge-holo {
   display: block;
-  height: 0.8cqh;
-  background: linear-gradient(90deg, #ff6a2b, #fde68a, #c4b5fd, #7dd3fc, #ff7a3d, #ff6a2b);
-  opacity: 0.75;
+  height: 0.6cqh;
+  background: linear-gradient(90deg, #ea4c0c, #ff6a2b 60%, #f59e0b);
+  opacity: 0.85;
 }
 .badge-glare {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 44%, transparent 56%);
-  mix-blend-mode: soft-light;
+  /* reflejo del plástico: una franja ancha y suave más un brillo en el canto superior */
+  background:
+    linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, 0.16) 40%, rgba(255, 255, 255, 0.05) 52%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 6%);
+  border-radius: inherit;
 }
 
 /* ---------- Línea de tiempo ---------- */

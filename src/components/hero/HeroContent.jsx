@@ -1,4 +1,4 @@
-import { nav, profile } from '../../data/profile'
+import { profile } from '../../data/profile'
 import Badge from './Badge'
 
 /**
@@ -13,25 +13,11 @@ export default function HeroContent({ variant = 'full', interactive = true, badg
   return (
     <div className={`hero ${stacked ? 'hero--stacked' : 'h-full w-full'}`} aria-hidden={!interactive}>
       <div className="hero__grid" />
-      <div className="hero__navline" />
 
       <div className="hero__frame">
-        {/* Acreditación colgada de una cinta (va detrás del menú) */}
+        {/* Acreditación colgada de una cinta */}
         <Badge interactive={interactive} active={badgeActive} />
 
-        <nav className="hero__nav">
-          <span className="hero__logo">
-            {profile.initials}
-            <span className="text-accent">.</span>
-          </span>
-          <div className="hero__links">
-            {nav.map((item) => (
-              <a key={item.id} href={`#${item.id}`} tabIndex={interactive ? 0 : -1}>
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </nav>
 
         <div className="hero__body">
           <div>

@@ -154,16 +154,32 @@ export default function Badge({ interactive = true, active = true }) {
         {/* Mosquetón metálico */}
         <svg className="badge-clip" viewBox="0 0 40 70" aria-hidden="true">
           <defs>
+            {/* metal cilíndrico: oscuro en los bordes, brillo estrecho cerca del centro */}
             <linearGradient id="metal" x1="0" x2="1">
-              <stop offset="0" stopColor="#6b7280" />
-              <stop offset="0.45" stopColor="#f1f5f9" />
-              <stop offset="1" stopColor="#4b5563" />
+              <stop offset="0" stopColor="#5b6068" />
+              <stop offset="0.3" stopColor="#c9ced5" />
+              <stop offset="0.42" stopColor="#ffffff" />
+              <stop offset="0.6" stopColor="#9aa0a8" />
+              <stop offset="1" stopColor="#474b52" />
+            </linearGradient>
+            <linearGradient id="metalV" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#e5e8ec" />
+              <stop offset="0.5" stopColor="#8d939b" />
+              <stop offset="1" stopColor="#5b6068" />
             </linearGradient>
           </defs>
-          <rect x="11" y="0" width="18" height="10" rx="2" fill="url(#metal)" />
-          <circle cx="20" cy="22" r="9" fill="none" stroke="url(#metal)" strokeWidth="4" />
-          <path d="M14 30 L14 54 Q14 62 20 62 Q26 62 26 54 L26 38" fill="none" stroke="url(#metal)" strokeWidth="4" strokeLinecap="round" />
-          <rect x="16" y="62" width="8" height="8" rx="1.5" fill="url(#metal)" />
+          {/* pieza que sujeta la cinta */}
+          <rect x="9" y="0" width="22" height="9" rx="2.5" fill="url(#metalV)" />
+          <rect x="9" y="7.5" width="22" height="1.2" fill="#3f434a" opacity="0.5" />
+          {/* giratorio */}
+          <rect x="17" y="9" width="6" height="5" rx="1" fill="url(#metal)" />
+          <circle cx="20" cy="16" r="3" fill="url(#metal)" />
+          {/* cuerpo del mosquetón con el gatillo */}
+          <path d="M20 19 C 11 20 10 30 11 40 C 12 50 15 55 20 55 C 25 55 28 50 29 40 C 30 30 29 20 20 19 Z" fill="none" stroke="url(#metal)" strokeWidth="3.6" />
+          <path d="M26.5 24 L 26.5 36" stroke="#4b5057" strokeWidth="1.4" strokeLinecap="round" />
+          <rect x="24.6" y="30" width="3.6" height="4" rx="1" fill="url(#metalV)" />
+          {/* argolla que pasa por la ranura de la funda */}
+          <ellipse cx="20" cy="61" rx="6.5" ry="5" fill="none" stroke="url(#metal)" strokeWidth="2.6" />
         </svg>
 
         <div ref={card} className={`badge-card ${interactive ? 'is-interactive' : ''}`}>
