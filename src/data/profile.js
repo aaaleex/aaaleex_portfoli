@@ -16,6 +16,10 @@ import htmlLogo from '../assets/logos/html5.svg'
 import cssLogo from '../assets/logos/css.svg'
 import jsLogo from '../assets/logos/javascript.svg'
 import markdownLogo from '../assets/logos/markdown.svg'
+import bashLogo from '../assets/logos/bash.svg'
+import windowsLogo from '../assets/logos/windows.svg'
+import macosLogo from '../assets/logos/macos.svg'
+import linuxLogo from '../assets/logos/linux.svg'
 import flagES from '../assets/flags/es.svg'
 import flagCA from '../assets/flags/ca.svg'
 import flagGB from '../assets/flags/gb.svg'
@@ -56,10 +60,18 @@ export const codeLanguages = [
   { name: 'CSS', logo: cssLogo, status: 'uso', color: '#2563eb', text: 'Maquetación, diseño responsive y animaciones.' },
   { name: 'JavaScript', logo: jsLogo, status: 'uso', color: '#eab308', text: 'Webs interactivas y PWAs como Quotidia.' },
   { name: 'Markdown', logo: markdownLogo, status: 'uso', color: '#52525b', text: 'Documentación y READMEs de mis proyectos.' },
+  { name: 'Bash', logo: bashLogo, status: 'uso', color: '#16a34a', text: 'Terminal y scripts para automatizar tareas.' },
   { name: 'Kotlin', logo: kotlinLogo, status: 'aprendiendo', color: '#8b5cf6', text: 'Android con Jetpack Compose' },
   { name: 'Swift', logo: swiftLogo, status: 'aprendiendo', color: '#f05138', text: 'Apps para iOS' },
   { name: 'PHP', logo: phpLogo, status: 'aprendiendo', color: '#6366f1', text: 'Web en el servidor' },
   { name: 'C#', logo: csharpLogo, status: 'aprendiendo', color: '#9b4f96', text: 'Aplicaciones con .NET' },
+]
+
+// Sistemas operativos con los que trabajo
+export const systems = [
+  { name: 'Windows', logo: windowsLogo, color: '#0078d4', text: 'Mi sistema del día a día.' },
+  { name: 'macOS', logo: macosLogo, color: '#52525b', text: 'Desarrollo para Apple con Swift.' },
+  { name: 'Linux', logo: linuxLogo, color: '#eab308', text: 'Servidores, terminal y Ubuntu.' },
 ]
 
 // Herramientas y tecnologías con las que he trabajado

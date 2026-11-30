@@ -1,4 +1,4 @@
-import { codeLanguages, tools } from '../../data/profile'
+import { codeLanguages, systems, tools } from '../../data/profile'
 import { SectionLabel } from './ui'
 
 /** Tira infinita de herramientas: dos copias seguidas que se desplazan en bucle (solo CSS). */
@@ -59,6 +59,15 @@ export default function Skills() {
       </p>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {learning.map((l) => (
+          <Tile key={l.name} lang={l} />
+        ))}
+      </div>
+
+      <p className="skill-group" data-reveal>
+        Sistemas operativos
+      </p>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+        {systems.map((l) => (
           <Tile key={l.name} lang={l} />
         ))}
       </div>
