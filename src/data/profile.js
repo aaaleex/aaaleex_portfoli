@@ -30,9 +30,9 @@ export const profile = {
 }
 
 export const nav = [
+  { id: 'proyectos', label: 'Proyectos' },
   { id: 'sobre-mi', label: 'Sobre mí' },
   { id: 'habilidades', label: 'Habilidades' },
-  { id: 'proyectos', label: 'Proyectos' },
   { id: 'contacto', label: 'Contacto' },
 ]
 
@@ -100,6 +100,12 @@ export const studies = [
 export const projects = [
   {
     title: 'Quotidia',
+    type: 'Proyecto personal',
+    highlights: [
+      'Funciona sin conexión: los datos se guardan en el propio dispositivo.',
+      'Sincronización opcional en la nube con Supabase.',
+      'Instalable como app (PWA) y versión de escritorio con Electron.',
+    ],
     tagline: 'Tu día, en orden',
     text: 'PWA de organización personal y académica: tareas, horario, hábitos y recordatorios. Funciona sin conexión y sin cuenta; con cuenta sincroniza en la nube.',
     stack: ['JavaScript', 'PWA', 'localStorage', 'Supabase', 'Electron'],
@@ -109,6 +115,12 @@ export const projects = [
   },
   {
     title: 'Rift Shooter',
+    type: 'Proyecto personal',
+    highlights: [
+      'Arenas por rondas con IA de enemigos y varias armas.',
+      'Render 3D en el navegador con Three.js y sonido con WebAudio.',
+      'Pipeline propio: scripts de Python que exportan los modelos desde Blender.',
+    ],
     tagline: 'Polvo y Plomo',
     text: 'FPS de arenas por rondas ambientado en el Salvaje Oeste, en el navegador. IA de enemigos, sistema de armas y pipeline de assets con Python + Blender.',
     stack: ['Three.js', 'JavaScript', 'WebAudio', 'Python · bpy'],
@@ -118,6 +130,11 @@ export const projects = [
   },
   {
     title: 'Python Game',
+    type: 'Proyecto de clase · 2025–26',
+    highlights: [
+      'Bucle de juego y control de eventos con Pygame.',
+      'Mecánicas de juego programadas desde cero.',
+    ],
     tagline: 'Videojuego con Pygame',
     text: 'Videojuego interactivo hecho con Python y Pygame, centrado en el control de eventos y las mecánicas de juego. Proyecto de clase del curso 2025–26.',
     stack: ['Python', 'Pygame'],
@@ -127,6 +144,12 @@ export const projects = [
   },
   {
     title: 'Joc de Cartes Pokémon',
+    type: 'Proyecto de clase',
+    highlights: [
+      'Clase abstracta Entitat con herencia y polimorfismo.',
+      'Tres especializaciones, cada una con su ataque.',
+      'Subida de nivel al ganar un combate.',
+    ],
     tagline: 'POO en Java',
     text: 'Juego de combate por consola con herencia y polimorfismo: una clase abstracta Entitat y sus especializaciones Bulbasaur, Charmander y Squirtle, que suben de nivel.',
     stack: ['Java', 'POO', 'Clases abstractas'],

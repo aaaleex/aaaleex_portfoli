@@ -53,5 +53,5 @@ function Track({ id, index, label, items }) {
 }
 
 export default function Timeline() {
-  return <Track id="estudios" index="02" label="Estudios" items={studies} />
+  return <Track id="estudios" index="03" label="Estudios" items={studies} />
 }

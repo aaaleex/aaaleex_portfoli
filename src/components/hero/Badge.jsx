@@ -1,19 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { profile } from '../../data/profile'
+import { codeLanguages, profile, projects } from '../../data/profile'
 import photo from '../../assets/badge-photo.webp'
 import qr from '../../assets/qr-github.svg'
 
 const DEG = Math.PI / 180
-
-// Líneas onduladas de la cabecera de la acreditación
-const WAVES = Array.from({ length: 14 }, (_, i) => {
-  let d = ''
-  for (let x = 0; x <= 200; x += 5) {
-    const y = 40 + i * 2.2 + Math.sin(x * 0.045 + i * 0.35) * (10 + i * 0.6) + Math.sin(x * 0.11 + i) * 3
-    d += `${x === 0 ? 'M' : 'L'}${x},${y.toFixed(1)} `
-  }
-  return d
-})
 
 /**
  * Acreditación colgada de una cinta.
@@ -184,41 +174,55 @@ export default function Badge({ interactive = true, active = true }) {
             <span className="badge-hole badge-hole--r" />
 
             <div className="badge-inner">
-              <div className="badge-top">
-                <svg className="badge-waves" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true">
-                  {WAVES.map((d, i) => (
-                    <path key={i} d={d} fill="none" stroke={i % 4 === 0 ? '#f59e0b' : '#94a3b8'} strokeOpacity={0.18 + (i % 4) * 0.06} strokeWidth="0.5" />
-                  ))}
-                </svg>
-                <div className="badge-row">
-                  <span className="badge-logo">
-                    ÀA<b>.</b>DEV
-                  </span>
-                  <span className="badge-role">BUILDER</span>
+              {/* Cabecera: marca + rol */}
+              <div className="badge-head">
+                <span className="badge-logo">
+                  ÀA<b>.</b>DEV
+                </span>
+                <span className="badge-role">BUILDER</span>
+              </div>
+
+              {/* Identidad: foto pequeña + nombre */}
+              <div className="badge-id">
+                <div className="badge-photo">
+                  <img src={photo} alt={`Foto de ${profile.name}`} draggable="false" />
                 </div>
-                <p className="badge-name">
-                  {first} {rest.join(' ')}
-                </p>
-                <p className="badge-title">DEVELOPER</p>
+                <div className="min-w-0">
+                  <p className="badge-name">
+                    {first}
+                    <br />
+                    {rest.join(' ')}
+                  </p>
+                  <p className="badge-title">DEVELOPER · DAM</p>
+                </div>
               </div>
 
-              <div className="badge-photo">
-                <img src={photo} alt={`Foto de ${profile.name}`} draggable="false" />
+              {/* Datos rápidos */}
+              <div className="badge-stats">
+                <span className="badge-stat">
+                  <b>{String(projects.length).padStart(2, '0')}</b>
+                  <span>Proyectos</span>
+                </span>
+                <span className="badge-stat">
+                  <b>{String(codeLanguages.length).padStart(2, '0')}</b>
+                  <span>Lenguajes</span>
+                </span>
               </div>
 
+              {/* Pie: QR real a GitHub + chip */}
               <div className="badge-bottom">
                 <img className="badge-qr" src={qr} alt="QR a mi GitHub" draggable="false" />
+                <span className="badge-link">
+                  <b>@{profile.githubUser}</b>
+                  <span>Escanea: mi GitHub</span>
+                </span>
                 <span className="badge-chip" aria-hidden="true">
                   <i />
                   <i />
                   <i />
                 </span>
-                <span className="badge-tech">
-                  <em>Java</em>
-                  <em>Py</em>
-                  <em>SQL</em>
-                </span>
               </div>
+              <span className="badge-holo" aria-hidden="true" />
             </div>
             <span className="badge-glare" />
           </div>

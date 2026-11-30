@@ -4,7 +4,7 @@ import { SectionLabel } from './ui'
 export default function About() {
   return (
     <section id="sobre-mi">
-      <SectionLabel index="01">Sobre mí</SectionLabel>
+      <SectionLabel index="02">Sobre mí</SectionLabel>
       <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-text md:text-4xl" data-reveal>
         Aprendo construyendo: del backend a interfaces que se sienten vivas.
       </h2>

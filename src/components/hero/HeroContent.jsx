@@ -45,6 +45,15 @@ export default function HeroContent({ variant = 'full', interactive = true, badg
               {first} <span>{rest.join(' ')}</span>
             </h1>
             <p className="hero__subtitle">{profile.role}</p>
+            {/* Llamada a la acción: lo principal son los proyectos */}
+            <div className="hero__cta">
+              <a href="#proyectos" className="hero__btn hero__btn--primary" tabIndex={interactive ? 0 : -1}>
+                Ver mis proyectos
+              </a>
+              <a href="#contacto" className="hero__btn" tabIndex={interactive ? 0 : -1}>
+                Contacto
+              </a>
+            </div>
           </div>
         </div>
 

@@ -40,7 +40,7 @@ export default function Skills() {
 
   return (
     <section id="habilidades">
-      <SectionLabel index="03">Habilidades</SectionLabel>
+      <SectionLabel index="04">Habilidades</SectionLabel>
       <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-text md:text-4xl" data-reveal>
         Lenguajes con los que trabajo.
       </h2>
