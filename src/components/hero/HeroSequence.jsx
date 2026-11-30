@@ -7,10 +7,10 @@ import { heroExitTween } from './heroExit'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-const FRAME_COUNT = 150
-// hero-v2: fotogramas de hero/ limpiados (sin rótulo, sin bloques de compresión, más luz)
-// y con la pantalla encendida mostrando la web, que al final del zoom cuadra con el héroe real
-const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero-v2/frame_${String(i + 1).padStart(4, '0')}.webp`
+const FRAME_COUNT = 120
+// hero-v3: escena renderizada de nuevo en Blender (Cycles). La pantalla muestra la web
+// y el último fotograma coincide con el héroe real, así el paso a la web no se nota
+const frameUrl = (i) => `${import.meta.env.BASE_URL}assets/hero-v3/frame_${String(i + 1).padStart(4, '0')}.webp`
 
 // Último tramo del scroll (75 % → 100 %): el canvas hace un zoom suave y se funde mientras
 // aparece desde detrás el primer bloque del contenido (nombre, titular y presentación)
