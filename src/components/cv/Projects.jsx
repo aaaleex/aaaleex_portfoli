@@ -1,4 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
 import { projects } from '../../data/profile'
 import TiltCard from './TiltCard'
 import { Icon, SectionLabel } from './ui'
@@ -111,9 +114,9 @@ function FeaturedProject({ project, index }) {
   const total = String(projects.length).padStart(2, '0')
 
   return (
-    <article className="project grid items-center gap-8 lg:grid-cols-12 lg:gap-14" data-reveal>
+    <article className="project grid items-center gap-8 lg:grid-cols-12 lg:gap-14" data-side={flip ? 'right' : 'left'}>
       {/* Imagen */}
-      <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+      <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`} data-slide="media">
         <TiltCard max={4} className="group rounded-[22px] border border-line bg-card p-2 transition-colors duration-300 hover:border-text/20 hover:shadow-[0_24px_50px_-30px_rgba(17,17,19,0.45)]">
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
             <img
@@ -128,7 +131,7 @@ function FeaturedProject({ project, index }) {
       </div>
 
       {/* Texto */}
-      <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
+      <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`} data-slide="text">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-xs text-muted">
             <span className="text-accent">{number}</span> / {total}
@@ -183,6 +186,47 @@ const VIEWS = [
 const STORAGE_KEY = 'portfolio:vista-proyectos'
 
 /** Selector de vista: se recuerda en el navegador del visitante */
+/**
+ * Vista «destacados»: cada proyecto entra deslizándose desde su lado mientras haces scroll
+ * (la imagen desde fuera de la pantalla y el texto desde el lado contrario).
+ * EXPERIMENTO: para quitarlo basta con borrar el useGSAP de aquí; sin él, todo se ve quieto.
+ */
+function FeaturedList() {
+  const list = useRef()
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray('.project', list.current).forEach((article) => {
+          const dir = article.dataset.side === 'right' ? 1 : -1
+          const media = article.querySelector('[data-slide="media"]')
+          const text = article.querySelector('[data-slide="text"]')
+          const distance = () => Math.min(window.innerWidth * 0.32, 420)
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: article, start: 'top 95%', end: 'top 40%', scrub: 0.6, invalidateOnRefresh: true },
+          })
+          tl.fromTo(media, { x: () => dir * distance(), rotate: dir * 2.5, scale: 0.94, autoAlpha: 0 },
+            { x: 0, rotate: 0, scale: 1, autoAlpha: 1, ease: 'power2.out' }, 0)
+          tl.fromTo(text, { x: () => -dir * distance() * 0.45, autoAlpha: 0 },
+            { x: 0, autoAlpha: 1, ease: 'power2.out' }, 0.12)
+        })
+        ScrollTrigger.refresh()
+      })
+      return () => mm.revert()
+    },
+    { scope: list },
+  )
+
+  return (
+    <div ref={list} className="space-y-24 md:space-y-32">
+      {projects.map((p, i) => (
+        <FeaturedProject key={p.title} project={p} index={i} />
+      ))}
+    </div>
+  )
+}
+
 function useProjectView() {
   const [view, setView] = useState(() => {
     try {
@@ -239,11 +283,7 @@ export default function Projects() {
 
       <div key={view} className="view-enter mt-14 md:mt-16">
         {view === 'destacados' && (
-          <div className="space-y-24 md:space-y-32">
-            {projects.map((p, i) => (
-              <FeaturedProject key={p.title} project={p} index={i} />
-            ))}
-          </div>
+          <FeaturedList />
         )}
         {view === 'tarjetas' && (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

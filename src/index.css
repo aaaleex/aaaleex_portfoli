@@ -757,3 +757,9 @@ section[id] {
   html { scroll-behavior: auto; }
   .hero__mouse::after, .scroll-hint__mouse::after { animation: none; }
 }
+
+/* Que lo que entra deslizándose desde los lados no cree scroll horizontal */
+html,
+body {
+  overflow-x: clip;
+}
