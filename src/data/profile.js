@@ -2,6 +2,8 @@ import quotidiaImg from '../assets/projects/quotidia.webp'
 import riftImg from '../assets/projects/rift-shooter.webp'
 import pythonGameImg from '../assets/projects/python-game.svg'
 import cartesImg from '../assets/projects/joc-cartes.svg'
+import jarvisImg from '../assets/projects/jarvis-control.svg'
+import odooImg from '../assets/projects/odoo-biblioteca.svg'
 // Logos: Devicon (MIT) · SQL: icono propio
 import javaLogo from '../assets/logos/java.svg'
 import pythonLogo from '../assets/logos/python.svg'
@@ -114,6 +116,21 @@ export const projects = [
     github: null, // repositorio privado
   },
   {
+    title: 'Jarvis Control',
+    type: 'Proyecto personal',
+    highlights: [
+      'App del móvil (PWA) que manda órdenes al PC al instante con Supabase Realtime, sin abrir puertos.',
+      'Jarvis del PC en Python: abre apps y webs, coloca ventanas en cada pantalla, escenas, volumen y recordatorios.',
+      'IA local opcional con Ollama para entender órdenes en lenguaje natural, y modo con voz y orbe 3D.',
+    ],
+    tagline: 'Tu PC, desde el móvil',
+    text: 'Asistente para Windows que controlas desde el móvil: le escribes «abre Spotify en la pantalla 2» o «modo estudio» y el PC lo hace. La app y el PC se comunican a través de Supabase.',
+    stack: ['Python', 'JavaScript', 'PWA', 'Supabase', 'Ollama'],
+    image: jarvisImg,
+    demo: null,
+    github: null, // repositorio privado
+  },
+  {
     title: 'Rift Shooter',
     type: 'Proyecto personal',
     highlights: [
@@ -127,6 +144,21 @@ export const projects = [
     image: riftImg,
     demo: null,
     github: 'https://github.com/aaaleex/Rift-Shooter',
+  },
+  {
+    title: 'Módulo Odoo · Biblioteca',
+    type: 'Proyecto de clase · DAM',
+    highlights: [
+      'Módulo de Odoo hecho desde cero: modelos en Python y vistas en XML.',
+      'Menú propio con vistas de lista y formulario para gestionar los libros.',
+      'Permisos de acceso definidos para los usuarios del módulo.',
+    ],
+    tagline: 'ERP a medida',
+    text: 'Módulo para Odoo que añade la gestión de una biblioteca: modelos de datos, vistas, menús y permisos, instalable como una app más del ERP.',
+    stack: ['Odoo', 'Python', 'XML'],
+    image: odooImg,
+    demo: null,
+    github: 'https://github.com/La-Salle-Gracia-FP/odoo-module-aaaleex',
   },
   {
     title: 'Python Game',

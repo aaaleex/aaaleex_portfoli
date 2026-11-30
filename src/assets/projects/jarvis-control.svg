@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".4" r=".85"><stop offset="0" stop-color="#1c1917"/><stop offset="1" stop-color="#0a0a0c"/></radialGradient>
+<radialGradient id="orb" cx=".42" cy=".38" r=".65"><stop offset="0" stop-color="#ffd2b8"/><stop offset=".35" stop-color="#ff6a2b"/><stop offset=".8" stop-color="#ea4c0c"/><stop offset="1" stop-color="#7c2306"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".45"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/><rect width="800" height="500" fill="url(#grid)"/>
+<!-- móvil -->
+<g transform="translate(110 70)">
+  <rect x="6" y="12" width="210" height="380" rx="34" fill="#000" opacity=".4"/>
+  <rect width="210" height="380" rx="34" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+  <rect x="12" y="12" width="186" height="356" rx="24" fill="#0f0f12"/>
+  <rect x="80" y="22" width="50" height="8" rx="4" fill="#27272a"/>
+  <text x="28" y="62" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#fafafa">Jarvis</text>
+  <circle cx="176" cy="57" r="5" fill="#22c55e"/>
+  <text x="168" y="61" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#a1a1aa">PC conectado</text>
+  <rect x="58" y="88" width="128" height="44" rx="14" fill="#ea4c0c"/>
+  <text x="70" y="106" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#fff">abre Spotify en</text>
+  <text x="70" y="122" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#fff">la pantalla 2</text>
+  <rect x="24" y="144" width="132" height="30" rx="12" fill="#27272a"/>
+  <text x="36" y="163" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#e4e4e7">Hecho: Spotify abierto</text>
+  <rect x="82" y="188" width="104" height="30" rx="12" fill="#ea4c0c"/>
+  <text x="94" y="207" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#fff">modo estudio</text>
+  <rect x="24" y="230" width="156" height="44" rx="12" fill="#27272a"/>
+  <text x="36" y="248" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#e4e4e7">Escena «estudio» lista:</text>
+  <text x="36" y="264" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#a1a1aa">VS Code, apuntes, música</text>
+  <rect x="24" y="318" width="162" height="34" rx="17" fill="#18181b" stroke="#3f3f46"/>
+  <text x="40" y="339" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#71717a">Escribe una orden…</text>
+  <circle cx="170" cy="335" r="11" fill="#ea4c0c"/>
+  <path d="M166 335h8m-3-4 4 4-4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<!-- conexión -->
+<g font-family="Courier New,monospace" font-size="12" fill="#a1a1aa">
+  <path d="M338 250 C 380 250 390 250 430 250" stroke="#ea4c0c" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+  <path d="M424 244 432 250 424 256" stroke="#ea4c0c" stroke-width="2" fill="none"/>
+  <rect x="338" y="208" width="96" height="26" rx="13" fill="#1f1f23" stroke="#3f3f46"/>
+  <text x="386" y="225" text-anchor="middle" fill="#e4e4e7">Supabase</text>
+  <text x="386" y="278" text-anchor="middle">Realtime</text>
+</g>
+<!-- PC -->
+<g transform="translate(450 120)">
+  <rect x="8" y="12" width="270" height="180" rx="12" fill="#000" opacity=".4"/>
+  <rect width="270" height="180" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+  <rect x="10" y="10" width="250" height="160" rx="6" fill="#0c0c0f"/>
+  <circle cx="135" cy="88" r="70" fill="url(#halo)"/>
+  <circle cx="135" cy="88" r="38" fill="url(#orb)"/>
+  <ellipse cx="122" cy="74" rx="12" ry="7" fill="#fff" opacity=".35"/>
+  <text x="22" y="30" font-family="Courier New,monospace" font-size="10" fill="#71717a">jarvis-pc · escuchando</text>
+  <rect x="115" y="180" width="40" height="34" fill="#27272a"/>
+  <rect x="80" y="212" width="110" height="10" rx="5" fill="#3f3f46"/>
+</g>
+<g transform="translate(24 24)"><rect width="212" height="40" rx="20" fill="#000" opacity=".45"/><text x="106" y="26" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="15" fill="#ff6a2b">Python · Supabase</text></g>
+</svg>
