@@ -162,7 +162,7 @@ export const projects = [
     text: 'FPS de arenas por rondas ambientado en el Salvaje Oeste, en el navegador. IA de enemigos, sistema de armas y pipeline de assets con Python + Blender.',
     stack: ['Three.js', 'JavaScript', 'WebAudio', 'Python · bpy'],
     image: riftImg,
-    demo: null,
+    demo: 'https://rift-shooter.vercel.app',
     github: 'https://github.com/aaaleex/Rift-Shooter',
   },
   {
