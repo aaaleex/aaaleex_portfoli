@@ -48,7 +48,7 @@ export default function Skills() {
       <p className="skill-group" data-reveal>
         <span className="skill-group__dot skill-group__dot--on" /> Lo uso con soltura
       </p>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {using.map((l) => (
           <Tile key={l.name} lang={l} big />
         ))}

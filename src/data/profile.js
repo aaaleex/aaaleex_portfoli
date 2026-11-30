@@ -12,6 +12,10 @@ import kotlinLogo from '../assets/logos/kotlin.svg'
 import swiftLogo from '../assets/logos/swift.svg'
 import phpLogo from '../assets/logos/php.svg'
 import csharpLogo from '../assets/logos/csharp.svg'
+import htmlLogo from '../assets/logos/html5.svg'
+import cssLogo from '../assets/logos/css.svg'
+import jsLogo from '../assets/logos/javascript.svg'
+import markdownLogo from '../assets/logos/markdown.svg'
 import flagES from '../assets/flags/es.svg'
 import flagCA from '../assets/flags/ca.svg'
 import flagGB from '../assets/flags/gb.svg'
@@ -48,6 +52,10 @@ export const codeLanguages = [
   { name: 'Java', logo: javaLogo, status: 'uso', color: '#f97316', text: 'POO, APIs REST con Spring Boot y tests con JUnit.' },
   { name: 'Python', logo: pythonLogo, status: 'uso', color: '#3b82f6', text: 'Scripts, un juego con Pygame y herramientas para Blender.' },
   { name: 'SQL', logo: sqlLogo, status: 'uso', color: '#0ea5e9', text: 'Bases de datos relacionales y consultas. También MongoDB.' },
+  { name: 'HTML5', logo: htmlLogo, status: 'uso', color: '#e34f26', text: 'Estructura de páginas web semánticas.' },
+  { name: 'CSS', logo: cssLogo, status: 'uso', color: '#2563eb', text: 'Maquetación, diseño responsive y animaciones.' },
+  { name: 'JavaScript', logo: jsLogo, status: 'uso', color: '#eab308', text: 'Webs interactivas y PWAs como Quotidia.' },
+  { name: 'Markdown', logo: markdownLogo, status: 'uso', color: '#52525b', text: 'Documentación y READMEs de mis proyectos.' },
   { name: 'Kotlin', logo: kotlinLogo, status: 'aprendiendo', color: '#8b5cf6', text: 'Android con Jetpack Compose' },
   { name: 'Swift', logo: swiftLogo, status: 'aprendiendo', color: '#f05138', text: 'Apps para iOS' },
   { name: 'PHP', logo: phpLogo, status: 'aprendiendo', color: '#6366f1', text: 'Web en el servidor' },
