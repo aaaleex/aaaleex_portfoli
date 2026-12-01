@@ -72,9 +72,10 @@ export default function App() {
 
   return (
     <div ref={main} id="top">
-      {/* Secuencia fotorrealista controlada por el scroll; en móvil la cabecera va después */}
-      <HeroSequence layered={layered} />
-      {!layered && <Hero2D />}
+      {/* Pantallas grandes: secuencia del escritorio controlada por el scroll.
+          Móvil y tablet en vertical: sin animación, se empieza directamente en la portada con la acreditación
+          (así tampoco se descargan los fotogramas). */}
+      {layered ? <HeroSequence layered /> : <Hero2D />}
 
       <StickyNav />
 
