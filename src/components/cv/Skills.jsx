@@ -1,4 +1,5 @@
-import { codeLanguages, systems, tools } from '../../data/profile'
+import { tools } from '../../data/profile'
+import { useLang } from '../../i18n/LangContext'
 import { SectionLabel } from './ui'
 
 /** Tira infinita de herramientas: dos copias seguidas que se desplazan en bucle (solo CSS). */
@@ -35,18 +36,19 @@ function Tile({ lang, big }) {
 }
 
 export default function Skills() {
+  const { codeLanguages, systems, t } = useLang()
   const using = codeLanguages.filter((l) => l.status === 'uso')
   const learning = codeLanguages.filter((l) => l.status === 'aprendiendo')
 
   return (
     <section id="habilidades">
-      <SectionLabel index="04">Habilidades</SectionLabel>
+      <SectionLabel index="04">{t('skills.label')}</SectionLabel>
       <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight text-text md:text-4xl" data-reveal>
-        Lenguajes con los que trabajo.
+        {t('skills.title')}
       </h2>
 
       <p className="skill-group" data-reveal>
-        <span className="skill-group__dot skill-group__dot--on" /> Lo uso con soltura
+        <span className="skill-group__dot skill-group__dot--on" /> {t('skills.using')}
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {using.map((l) => (
@@ -55,7 +57,7 @@ export default function Skills() {
       </div>
 
       <p className="skill-group" data-reveal>
-        <span className="skill-group__dot" /> Aprendiendo este curso
+        <span className="skill-group__dot" /> {t('skills.learning')}
       </p>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {learning.map((l) => (
@@ -64,7 +66,7 @@ export default function Skills() {
       </div>
 
       <p className="skill-group" data-reveal>
-        Sistemas operativos
+        {t('skills.systems')}
       </p>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {systems.map((l) => (
@@ -73,7 +75,7 @@ export default function Skills() {
       </div>
 
       <p className="skill-group" data-reveal>
-        Herramientas y tecnologías
+        {t('skills.tools')}
       </p>
       <ToolStrip />
     </section>

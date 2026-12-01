@@ -1,7 +1,8 @@
-import { profile } from '../../data/profile'
+import { useLang } from '../../i18n/LangContext'
 import { Icon } from './ui'
 
 export default function Footer() {
+  const { profile, t } = useLang()
   const links = [
     { href: `mailto:${profile.email}`, label: profile.email, icon: Icon.mail },
     { href: profile.github, label: `github.com/${profile.githubUser}`, icon: Icon.github },
@@ -13,16 +14,16 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-20 md:px-10">
         <div className="grid items-end gap-10 md:grid-cols-[1.4fr_1fr]">
           <div data-reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Contacto</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{t('footer.label')}</p>
             <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-text md:text-5xl">
-              ¿Buscas a alguien con ganas de aprender y construir?
+              {t('footer.title')}
             </h2>
             <a
               href={profile.cvPdf}
               download
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-ink shadow-[0_0_40px_-10px_rgba(245,158,11,0.6)] transition-transform hover:-translate-y-0.5"
             >
-              <Icon.download className="h-5 w-5" /> Descargar CV (PDF)
+              <Icon.download className="h-5 w-5" /> {t('footer.cv')}
             </a>
           </div>
           <ul className="space-y-3" data-reveal>

@@ -1,4 +1,4 @@
-import { profile } from '../../data/profile'
+import { useLang } from '../../i18n/LangContext'
 import Badge from './Badge'
 
 /**
@@ -7,6 +7,7 @@ import Badge from './Badge'
  *  - variant="stacked": apilada, justo después de la secuencia (móvil / vertical)
  */
 export default function HeroContent({ variant = 'full', interactive = true, badgeActive = true }) {
+  const { profile, t } = useLang()
   const [first, ...rest] = profile.shortName.split(' ')
   const stacked = variant === 'stacked'
 
@@ -26,7 +27,7 @@ export default function HeroContent({ variant = 'full', interactive = true, badg
             </div>
             <p className="hero__eyebrow">// {profile.location}</p>
             <h1 className="hero__title">
-              Hola, soy
+              {t('hero.hello')}
               <br />
               {first} <span>{rest.join(' ')}</span>
             </h1>
@@ -34,10 +35,10 @@ export default function HeroContent({ variant = 'full', interactive = true, badg
             {/* Llamada a la acción: lo principal son los proyectos */}
             <div className="hero__cta">
               <a href="#proyectos" className="hero__btn hero__btn--primary" tabIndex={interactive ? 0 : -1}>
-                Ver mis proyectos
+                {t('hero.cta')}
               </a>
               <a href="#contacto" className="hero__btn" tabIndex={interactive ? 0 : -1}>
-                Contacto
+                {t('hero.contact')}
               </a>
             </div>
           </div>
@@ -45,7 +46,7 @@ export default function HeroContent({ variant = 'full', interactive = true, badg
 
         <div className="hero__scroll">
           <span className="hero__mouse" />
-          Sigue bajando
+          {t('hero.scroll')}
         </div>
       </div>
     </div>

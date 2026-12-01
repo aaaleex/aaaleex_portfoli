@@ -3,12 +3,15 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { nav, profile } from '../../data/profile'
+import { useLang } from '../../i18n/LangContext'
+import LangSwitcher from './LangSwitcher'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 /** Barra oscura fija que aparece en cuanto empieza el cuerpo del CV. */
 export default function StickyNav({ triggerId = 'cv' }) {
   const bar = useRef()
+  const { t } = useLang()
 
   useGSAP(() => {
     gsap.set(bar.current, { yPercent: -110 })
@@ -37,17 +40,20 @@ export default function StickyNav({ triggerId = 'cv' }) {
         <nav className="hidden gap-8 font-mono text-[13px] text-muted md:flex">
           {nav.map((n) => (
             <a key={n.id} href={`#${n.id}`} className="transition-colors hover:text-text">
-              {n.label}
+              {t(`nav.${n.id}`)}
             </a>
           ))}
         </nav>
-        <a
+        <div className="flex items-center gap-2.5">
+          <LangSwitcher />
+          <a
           href={profile.cvPdf}
           download
           className="rounded-full border border-accent/40 px-4 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-ink"
         >
           CV.pdf
-        </a>
+          </a>
+        </div>
       </div>
     </header>
   )

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { codeLanguages, profile, projects } from '../../data/profile'
+import { useLang } from '../../i18n/LangContext'
 import photo from '../../assets/badge-photo.webp'
 import qr from '../../assets/qr-github.svg'
 
@@ -138,6 +138,7 @@ export default function Badge({ interactive = true, active = true }) {
     }
   }, [interactive])
 
+  const { profile, projects, codeLanguages, t } = useLang()
   const [first, ...rest] = profile.shortName.toUpperCase().split(' ')
 
   return (
@@ -201,7 +202,7 @@ export default function Badge({ interactive = true, active = true }) {
               {/* Identidad: foto pequeña + nombre */}
               <div className="badge-id">
                 <div className="badge-photo">
-                  <img src={photo} alt={`Foto de ${profile.name}`} draggable="false" />
+                  <img src={photo} alt={`${t('badge.photo')} ${profile.name}`} draggable="false" />
                 </div>
                 <div className="min-w-0">
                   <p className="badge-name">
@@ -217,20 +218,20 @@ export default function Badge({ interactive = true, active = true }) {
               <div className="badge-stats">
                 <span className="badge-stat">
                   <b>{String(projects.length).padStart(2, '0')}</b>
-                  <span>Proyectos</span>
+                  <span>{t('badge.projects')}</span>
                 </span>
                 <span className="badge-stat">
                   <b>{String(codeLanguages.length).padStart(2, '0')}</b>
-                  <span>Lenguajes</span>
+                  <span>{t('badge.languages')}</span>
                 </span>
               </div>
 
               {/* Pie: QR real a GitHub + chip */}
               <div className="badge-bottom">
-                <img className="badge-qr" src={qr} alt="QR a mi GitHub" draggable="false" />
+                <img className="badge-qr" src={qr} alt={t('badge.qr')} draggable="false" />
                 <span className="badge-link">
                   <b>@{profile.githubUser}</b>
-                  <span>Escanea: mi GitHub</span>
+                  <span>{t('badge.scan')}</span>
                 </span>
                 <span className="badge-chip" aria-hidden="true">
                   <i />

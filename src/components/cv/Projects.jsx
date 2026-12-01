@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { projects } from '../../data/profile'
+import { useLang } from '../../i18n/LangContext'
 import TiltCard from './TiltCard'
 import { Icon, SectionLabel } from './ui'
 
@@ -35,15 +35,16 @@ function Stack({ items }) {
 }
 
 function Links({ project, small }) {
+  const { t } = useLang()
   return (
     <div className="flex flex-wrap items-center gap-3">
       <LinkButton href={project.demo} primary small={small}>
-        Ver demo <Icon.arrow className="h-3.5 w-3.5" />
+        {t('projects.demo')} <Icon.arrow className="h-3.5 w-3.5" />
       </LinkButton>
       <LinkButton href={project.github} primary={!project.demo} small={small}>
-        <Icon.github className="h-4 w-4" /> {small ? 'GitHub' : 'Código en GitHub'}
+        <Icon.github className="h-4 w-4" /> {small ? 'GitHub' : t('projects.code')}
       </LinkButton>
-      {!project.github && <span className="font-mono text-xs text-muted">Código privado</span>}
+      {!project.github && <span className="font-mono text-xs text-muted">{t('projects.private')}</span>}
     </div>
   )
 }
@@ -111,6 +112,7 @@ function ProjectRow({ project, index }) {
 function FeaturedProject({ project, index }) {
   const flip = index % 2 === 1
   const number = String(index + 1).padStart(2, '0')
+  const { projects } = useLang()
   const total = String(projects.length).padStart(2, '0')
 
   return (
@@ -193,6 +195,7 @@ const STORAGE_KEY = 'portfolio:vista-proyectos'
  */
 function FeaturedList() {
   const list = useRef()
+  const { projects } = useLang()
 
   useGSAP(
     () => {
@@ -221,7 +224,7 @@ function FeaturedList() {
   return (
     <div ref={list} className="space-y-24 md:space-y-32">
       {projects.map((p, i) => (
-        <FeaturedProject key={p.title} project={p} index={i} />
+        <FeaturedProject key={p.id} project={p} index={i} />
       ))}
     </div>
   )
@@ -247,22 +250,22 @@ function useProjectView() {
 
 export default function Projects() {
   const [view, setView] = useProjectView()
+  const { projects, t } = useLang()
 
   return (
     <section id="proyectos">
-      <SectionLabel index="03">Proyectos</SectionLabel>
+      <SectionLabel index="03">{t('projects.label')}</SectionLabel>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 className="max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight text-text md:text-5xl" data-reveal>
-            Lo que he construido.
+            {t('projects.title')}
           </h2>
           <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-muted" data-reveal>
-            {projects.length} proyectos personales y de clase: de una PWA para organizar el día a un shooter 3D en el
-            navegador.
+            {t('projects.intro', { n: projects.length })}
           </p>
         </div>
 
-        <div role="radiogroup" aria-label="Cómo ver los proyectos" className="view-switch" data-reveal>
+        <div role="radiogroup" aria-label={t('projects.views')} className="view-switch" data-reveal>
           {VIEWS.map((v) => (
             <button
               key={v.id}
@@ -275,7 +278,7 @@ export default function Projects() {
               <svg viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                 {v.icon}
               </svg>
-              {v.label}
+              {t(`projects.view.${v.id}`)}
             </button>
           ))}
         </div>
@@ -288,14 +291,14 @@ export default function Projects() {
         {view === 'tarjetas' && (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
-              <ProjectCard key={p.title} project={p} />
+              <ProjectCard key={p.id} project={p} />
             ))}
           </div>
         )}
         {view === 'lista' && (
           <div className="divide-y divide-line border-y border-line">
             {projects.map((p, i) => (
-              <ProjectRow key={p.title} project={p} index={i} />
+              <ProjectRow key={p.id} project={p} index={i} />
             ))}
           </div>
         )}

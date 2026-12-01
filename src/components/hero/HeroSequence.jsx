@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import HeroContent from './HeroContent'
 import { heroExitTween } from './heroExit'
+import { useLang } from '../../i18n/LangContext'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -26,6 +27,7 @@ const FADE_START = 0.75
  *   apilada va justo después, en el flujo normal de la página.
  */
 export default function HeroSequence({ layered }) {
+  const { profile, t } = useLang()
   const section = useRef()
   const canvas = useRef()
   const exitLayer = useRef()
@@ -178,7 +180,7 @@ export default function HeroSequence({ layered }) {
         <canvas
           ref={canvas}
           className="absolute inset-0 h-full w-full"
-          aria-label="Escritorio de noche: la cámara se acerca a la pantalla del monitor"
+          aria-label={t('intro.scene')}
           role="img"
         />
       </div>
@@ -187,12 +189,12 @@ export default function HeroSequence({ layered }) {
       <div ref={intro} className="pointer-events-none absolute inset-0 z-20">
         <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_0%_100%,rgba(10,10,12,0.78),rgba(10,10,12,0.35)_45%,transparent_70%)]" />
         <div className="absolute bottom-32 left-0 max-w-5xl px-6 sm:bottom-36 md:px-12 lg:px-16">
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-accent-soft sm:text-xs">Portafolio · 2026</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-accent-soft sm:text-xs">{t('intro.kicker')}</p>
           <p className="mt-4 text-[clamp(3rem,9vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-white [text-shadow:0_4px_40px_rgba(0,0,0,0.5)]">
             Àlex Angulo
           </p>
           <p className="mt-5 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
-            Desarrollador de Aplicaciones Multiplataforma
+            {profile.role}
           </p>
         </div>
       </div>
@@ -203,7 +205,7 @@ export default function HeroSequence({ layered }) {
         className="pointer-events-none absolute inset-x-0 bottom-16 z-20 flex flex-col items-center gap-3 text-white/80"
       >
         <span className="scroll-hint__mouse" aria-hidden="true" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.3em]">Scroll para entrar</span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.3em]">{t('intro.scroll')}</span>
       </div>
 
       {/* Indicador de carga discreto mientras llegan los fotogramas */}

@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { studies } from '../../data/profile'
+import { useLang } from '../../i18n/LangContext'
 import { SectionLabel } from './ui'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -53,5 +53,6 @@ function Track({ id, index, label, items }) {
 }
 
 export default function Timeline() {
-  return <Track id="estudios" index="02" label="Estudios" items={studies} />
+  const { studies, t } = useLang()
+  return <Track id="estudios" index="02" label={t('studies.label')} items={studies} />
 }
