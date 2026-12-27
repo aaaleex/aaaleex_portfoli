@@ -158,6 +158,16 @@ export const T = {
           "IA local opcional amb Ollama per entendre ordres en llenguatge natural, i mode amb veu i orbe 3D.",
         ],
       },
+      "control-gestos": {
+        type: "Projecte personal",
+        tagline: "Controla el teu PC amb la mà",
+        text: "Programa gratuït i de codi obert per a Windows: tanques el puny i s'amaguen les finestres, puges el volum o canvies de cançó sense tocar el teclat. Tot es processa en local; mai es desa cap imatge de la càmera.",
+        highlights: [
+          "Reconeix la mà amb la webcam (MediaPipe, 21 punts): poses, seqüències i moviments com lliscar.",
+          "Més de 50 accions (finestres, música, volum, navegador, captures) i accions de diversos passos.",
+          "Mode pantalla: la mà fa de ratolí. I un assistent per gravar els teus propis gestos.",
+        ],
+      },
       "Rift Shooter": {
         type: "Projecte personal",
         tagline: "Pols i Plom",
@@ -302,6 +312,16 @@ export const T = {
           "Optional local AI with Ollama to understand natural-language commands, plus a voice mode with a 3D orb.",
         ],
       },
+      "control-gestos": {
+        type: "Personal project",
+        tagline: "Control your PC with your hand",
+        text: "A free, open-source program for Windows: close your fist and your windows hide, turn up the volume or skip a song without touching the keyboard. Everything is processed locally; no camera image is ever saved.",
+        highlights: [
+          "Recognises your hand with the webcam (MediaPipe, 21 points): poses, sequences and movements like swiping.",
+          "Over 50 actions (windows, music, volume, browser, screenshots) and multi-step actions.",
+          "Screen mode: your hand becomes the mouse. Plus a wizard to record your own gestures.",
+        ],
+      },
       "Rift Shooter": {
         type: "Personal project",
         tagline: "Dust and Lead",
@@ -444,6 +464,16 @@ export const T = {
           "App mobile (PWA) qui envoie des ordres au PC instantanément avec Supabase Realtime, sans ouvrir de ports.",
           "Jarvis côté PC en Python : ouvre des apps et des sites, place les fenêtres sur chaque écran, scènes, volume et rappels.",
           "IA locale optionnelle avec Ollama pour comprendre les ordres en langage naturel, et mode vocal avec orbe 3D.",
+        ],
+      },
+      "control-gestos": {
+        type: "Projet personnel",
+        tagline: "Contrôlez votre PC avec la main",
+        text: "Programme gratuit et open source pour Windows : on ferme le poing et les fenêtres se cachent, on monte le volume ou on change de chanson sans toucher au clavier. Tout est traité en local ; aucune image de la caméra n'est jamais enregistrée.",
+        highlights: [
+          "Reconnaît la main avec la webcam (MediaPipe, 21 points) : poses, séquences et mouvements comme glisser.",
+          "Plus de 50 actions (fenêtres, musique, volume, navigateur, captures) et des actions en plusieurs étapes.",
+          "Mode écran : la main devient la souris. Et un assistant pour enregistrer ses propres gestes.",
         ],
       },
       "Rift Shooter": {
@@ -591,6 +621,16 @@ export const T = {
           "Optionale lokale KI mit Ollama für Befehle in natürlicher Sprache, dazu ein Sprachmodus mit 3D-Orb.",
         ],
       },
+      "control-gestos": {
+        type: "Eigenes Projekt",
+        tagline: "Steuere deinen PC mit der Hand",
+        text: "Kostenloses Open-Source-Programm für Windows: Faust schließen und die Fenster verschwinden, Lautstärke erhöhen oder das Lied wechseln, ohne die Tastatur zu berühren. Alles wird lokal verarbeitet; es wird nie ein Kamerabild gespeichert.",
+        highlights: [
+          "Erkennt die Hand per Webcam (MediaPipe, 21 Punkte): Posen, Sequenzen und Bewegungen wie Wischen.",
+          "Über 50 Aktionen (Fenster, Musik, Lautstärke, Browser, Screenshots) und mehrstufige Aktionen.",
+          "Bildschirmmodus: Die Hand wird zur Maus. Dazu ein Assistent, um eigene Gesten aufzunehmen.",
+        ],
+      },
       "Rift Shooter": {
         type: "Eigenes Projekt",
         tagline: "Staub und Blei",
@@ -736,6 +776,16 @@ export const T = {
           "IA locale facoltativa con Ollama per capire comandi in linguaggio naturale, e modalità vocale con sfera 3D.",
         ],
       },
+      "control-gestos": {
+        type: "Progetto personale",
+        tagline: "Controlla il tuo PC con la mano",
+        text: "Programma gratuito e open source per Windows: chiudi il pugno e le finestre si nascondono, alzi il volume o cambi canzone senza toccare la tastiera. Tutto viene elaborato in locale; nessuna immagine della fotocamera viene mai salvata.",
+        highlights: [
+          "Riconosce la mano con la webcam (MediaPipe, 21 punti): pose, sequenze e movimenti come lo scorrimento.",
+          "Oltre 50 azioni (finestre, musica, volume, browser, screenshot) e azioni in più passaggi.",
+          "Modalità schermo: la mano diventa il mouse. E una procedura guidata per registrare i tuoi gesti.",
+        ],
+      },
       "Rift Shooter": {
         type: "Progetto personale",
         tagline: "Polvere e Piombo",
@@ -879,6 +929,16 @@ export const T = {
           "App de telemóvel (PWA) que envia ordens ao PC na hora com Supabase Realtime, sem abrir portas.",
           "Jarvis no PC em Python: abre apps e sites, coloca janelas em cada ecrã, cenas, volume e lembretes.",
           "IA local opcional com Ollama para entender ordens em linguagem natural, e modo de voz com orbe 3D.",
+        ],
+      },
+      "control-gestos": {
+        type: "Projeto pessoal",
+        tagline: "Controla o teu PC com a mão",
+        text: "Programa gratuito e de código aberto para Windows: fechas o punho e as janelas escondem-se, sobes o volume ou mudas de música sem tocar no teclado. Tudo é processado localmente; nunca se guarda nenhuma imagem da câmara.",
+        highlights: [
+          "Reconhece a mão com a webcam (MediaPipe, 21 pontos): poses, sequências e movimentos como deslizar.",
+          "Mais de 50 ações (janelas, música, volume, navegador, capturas) e ações de vários passos.",
+          "Modo ecrã: a mão faz de rato. E um assistente para gravar os teus próprios gestos.",
         ],
       },
       "Rift Shooter": {

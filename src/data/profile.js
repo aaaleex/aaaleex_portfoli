@@ -3,6 +3,7 @@ import riftImg from '../assets/projects/rift-shooter.webp'
 import pythonGameImg from '../assets/projects/python-game.svg'
 import cartesImg from '../assets/projects/joc-cartes.svg'
 import jarvisImg from '../assets/projects/jarvis-control.svg'
+import gestosImg from '../assets/projects/control-gestos.webp'
 import odooImg from '../assets/projects/odoo-biblioteca.svg'
 // Logos: Devicon (MIT) · SQL: icono propio
 import javaLogo from '../assets/logos/java.svg'
@@ -149,6 +150,21 @@ export const projects = [
     image: jarvisImg,
     demo: 'https://jarvis-control-ten.vercel.app',
     github: null, // repositorio privado
+  },
+  {
+    title: 'control-gestos',
+    type: 'Proyecto personal',
+    highlights: [
+      'Reconoce la mano con la webcam (MediaPipe, 21 puntos): poses, secuencias y movimientos como deslizar.',
+      'Más de 50 acciones (ventanas, música, volumen, navegador, capturas) y acciones de varios pasos.',
+      'Modo pantalla: la mano hace de ratón. Y un asistente para grabar tus propios gestos.',
+    ],
+    tagline: 'Controla tu PC con la mano',
+    text: 'Programa gratuito y de código abierto para Windows: cierras el puño y se esconden las ventanas, subes el volumen o cambias de canción sin tocar el teclado. Todo se procesa en local; nunca se guarda ninguna imagen de la cámara.',
+    stack: ['Python', 'MediaPipe', 'PySide6', 'Windows'],
+    image: gestosImg,
+    demo: 'https://control-gestos.vercel.app',
+    github: 'https://github.com/aaaleex/control-gestos',
   },
   {
     title: 'Rift Shooter',
